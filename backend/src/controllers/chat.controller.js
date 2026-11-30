@@ -162,4 +162,46 @@ async function getChatHistory(req, res) {
 
 }
 
-module.exports = { sendMessage, getChatHistory };
+async function clearChat(req, res) {
+    try {
+        const { summaryId } = req.params;
+        const userId = req.user._id;
+
+        if (!mongoose.Types.ObjectId.isValid(summaryId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid summary ID"
+            });
+        }
+        const summary = await summaryModel.findOne({
+            _id: summaryId,
+            userId
+        });
+
+        if (!summary) {
+            return res.status(404).json({
+                success: false,
+                message: "Study material not found"
+            });
+        }
+
+        await chatModel.findOneAndDelete({
+            summaryId,
+            userId
+        })
+        return res.status(200).json({
+            success: true,
+            message: "Chat cleared successfully"
+        });
+
+    } catch (error) {
+        console.log("Clear chat error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to clear chat"
+        });
+    }
+}
+
+module.exports = { sendMessage, getChatHistory, clearChat };

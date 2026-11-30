@@ -110,4 +110,56 @@ async function sendMessage(req, res) {
     }
 }
 
-module.exports = { sendMessage };
+async function getChatHistory(req, res) {
+    try {
+        const { summaryId } = req.params;
+        const userId = req.user._id;
+
+        // 1. Validate summary ID
+        if (!mongoose.Types.ObjectId.isValid(summaryId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid summary ID"
+            });
+        }
+        const summary = await summaryModel.findOne({
+            _id: summaryId,
+            userId
+        });
+
+        if (!summary) {
+            return res.status(404).json({
+                success: false,
+                message: "Study material not found"
+            });
+        }
+        const chat = await chatModel.findOne({
+            summaryId,
+            userId
+        })
+        if (!chat) {
+            return res.status(200).json({
+                success: true,
+                chatId: null,
+                data: []
+            });
+        }
+        return res.status(200).json({
+            success: true,
+            chatId: chat._id,
+            data: chat.messages
+        });
+
+
+    } catch (error) {
+        console.log("Chat history error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch chat history"
+        });
+    }
+
+}
+
+module.exports = { sendMessage, getChatHistory };

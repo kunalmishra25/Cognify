@@ -35,7 +35,7 @@ const StudyOptions = () => {
         navigate(`/summary/${id}`);
     };
     const handleAskAI = () => {
-        navigate(`/study-chat/${id}`);
+        navigate(`/study-chat/${id}`, { state: { note } });
     };
 
 
@@ -116,7 +116,7 @@ const StudyOptions = () => {
 
     return (
         <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-10 md:pt-20 pb-20">
-            <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col">
+            <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col">
 
                 {/* Back Button */}
                 <button
@@ -155,12 +155,12 @@ const StudyOptions = () => {
                         </div>
 
                         {/* Cards Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mt-2">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mt-2">
 
                             {/* Card 1: View Summary */}
                             <div
                                 onClick={handleViewSummary}
-                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/60 backdrop-blur-xl border border-white/80 hover:bg-white/85 hover:border-[#6B82F6]/30 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(107,130,246,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer"
+                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-[#6B82F6]/35 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(107,130,246,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer"
                             >
                                 <div>
                                     <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 text-blue-600 flex items-center justify-center text-2xl mb-6 shadow-sm border border-blue-100/60 group-hover:scale-110 transition-transform duration-300">
@@ -184,7 +184,7 @@ const StudyOptions = () => {
                             {/* Card 2: Flashcards */}
                             <div
                                 onClick={handleFlashcards}
-                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/60 backdrop-blur-xl border border-white/80 hover:bg-white/85 hover:border-amber-400/30 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(245,158,11,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer overflow-hidden"
+                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-amber-400/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(245,158,11,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer overflow-hidden"
                             >
                                 {generatingFlashcards && (
                                     <div className="absolute inset-0 bg-white/95 backdrop-blur-md z-10 flex flex-col items-center justify-center p-6 text-center transition-all duration-300 animate-fadeIn">
@@ -220,7 +220,7 @@ const StudyOptions = () => {
                             {/* Card 3: Quiz */}
                             <div
                                 onClick={handleQuiz}
-                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/60 backdrop-blur-xl border border-white/80 hover:bg-white/85 hover:border-purple-400/30 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(168,85,247,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer overflow-hidden"
+                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-purple-400/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(168,85,247,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer overflow-hidden"
                             >
                                 {generatingQuiz && (
                                     <div className="absolute inset-0 bg-white/95 backdrop-blur-md z-10 flex flex-col items-center justify-center p-6 text-center">
@@ -256,7 +256,7 @@ const StudyOptions = () => {
                             {/* Card 4: Ask AI */}
                             <div
                                 onClick={handleAskAI}
-                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/60 backdrop-blur-xl border border-white/80 hover:bg-white/85 hover:border-emerald-400/30 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(16,185,129,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer"
+                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-emerald-400/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(16,185,129,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer"
                             >
                                 <div>
                                     <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-600 flex items-center justify-center text-2xl mb-6 shadow-sm border border-emerald-100/60 group-hover:scale-110 transition-transform duration-300">

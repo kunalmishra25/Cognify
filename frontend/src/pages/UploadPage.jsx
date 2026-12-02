@@ -76,12 +76,12 @@ const UploadPage = () => {
                         <p className="text-[10px] sm:text-[11px] text-gray-400 mt-2 uppercase tracking-wider font-semibold z-10">PDF and DOCX formats</p>
 
                         {file && (
-                            <div className="mt-4 flex items-center gap-3 bg-white border border-gray-100 shadow-sm rounded-xl px-4 py-2.5 transition-opacity z-10">
+                            <div className="mt-4 flex items-center gap-3 bg-white border border-gray-200/80 shadow-sm rounded-xl px-4 py-2.5 transition-opacity z-10 max-w-full">
                                 <div className="w-8 h-8 bg-[#6B82F6]/10 rounded-lg flex items-center justify-center shrink-0">
                                     <svg className="w-4 h-4 text-[#6B82F6]" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" /></svg>
                                 </div>
-                                <div className="flex flex-col text-left">
-                                    <span className="text-[13px] font-medium text-gray-800 truncate max-w-[200px]">{file.name}</span>
+                                <div className="flex flex-col text-left min-w-0">
+                                    <span className="text-[13px] font-medium text-gray-800 truncate">{file.name}</span>
                                     <span className="text-[11px] text-gray-500">Ready to upload</span>
                                 </div>
                             </div>

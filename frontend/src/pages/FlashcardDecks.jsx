@@ -53,7 +53,7 @@ const FlashcardDecks = () => {
                             </svg>
                         </div>
                     ) : decks.length === 0 ? (
-                        <div className="text-center bg-white/60 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] sm:rounded-[2.5rem] border border-white/80 w-full max-w-lg mx-auto shadow-[0_8px_30px_rgb(0,0,0,0.04)] mt-10">
+                        <div className="text-center bg-white/75 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] sm:rounded-[2.5rem] border border-gray-200/70 w-full max-w-lg mx-auto shadow-[0_8px_30px_rgb(0,0,0,0.04)] mt-10">
                             <div className="w-20 h-20 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-full shadow-inner flex items-center justify-center mx-auto mb-6 border border-white">
                                 <svg className="w-10 h-10 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
@@ -75,7 +75,7 @@ const FlashcardDecks = () => {
                             {decks.map((deck) => (
                                 <div
                                     key={deck._id}
-                                    className="group flex flex-col justify-between p-6 rounded-2xl bg-white/60 backdrop-blur-xl border border-white/80 hover:bg-white/80 hover:border-[#6B82F6]/20 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_40px_rgba(107,130,246,0.07)] transition-all duration-300"
+                                    className="group flex flex-col justify-between p-6 rounded-2xl bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-[#6B82F6]/30 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_40px_rgba(107,130,246,0.07)] transition-all duration-300"
                                 >
                                     <div>
                                         {/* Card Header Info */}

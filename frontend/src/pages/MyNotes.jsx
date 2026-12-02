@@ -97,7 +97,7 @@ const MyNotes = () => {
                             placeholder="Search your notes..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white/70 backdrop-blur-xl border border-white/80 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#6B82F6]/30 focus:border-[#6B82F6]/30 text-sm text-gray-700 placeholder-gray-400"
+                            className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white/75 backdrop-blur-xl border border-gray-200/70 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#6B82F6]/30 focus:border-[#6B82F6]/40 text-sm text-gray-700 placeholder-gray-400"
                         />
 
                     </div>
@@ -135,7 +135,7 @@ const MyNotes = () => {
                     ) : notes.length === 0 ? (
 
                         /* No Notes */
-                        <div className="text-center bg-white/60 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] sm:rounded-[2.5rem] border border-white/80 w-full max-w-lg mx-auto shadow-[0_8px_30px_rgb(0,0,0,0.04)] mt-10">
+                        <div className="text-center bg-white/75 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] sm:rounded-[2.5rem] border border-gray-200/70 w-full max-w-lg mx-auto shadow-[0_8px_30px_rgb(0,0,0,0.04)] mt-10">
 
                             <div className="w-20 h-20 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-full shadow-inner flex items-center justify-center mx-auto mb-6 border border-white">
 
@@ -201,7 +201,7 @@ const MyNotes = () => {
                                             state: { note }
                                         })
                                     }
-                                    className="group flex flex-col justify-between p-6 rounded-2xl bg-white/60 backdrop-blur-xl border border-white/80 hover:bg-white/80 hover:border-[#6B82F6]/20 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_40px_rgba(107,130,246,0.07)] transition-all duration-300 cursor-pointer relative"
+                                    className="group flex flex-col justify-between p-6 rounded-2xl bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-[#6B82F6]/30 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_40px_rgba(107,130,246,0.07)] transition-all duration-300 cursor-pointer relative"
                                 >
 
                                     <div>
@@ -347,7 +347,7 @@ const MyNotes = () => {
                 >
 
                     <div
-                        className="bg-white/95 backdrop-blur-xl border border-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl flex flex-col items-center text-center relative overflow-hidden"
+                        className="bg-white/95 backdrop-blur-xl border border-gray-200/75 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl flex flex-col items-center text-center relative overflow-hidden"
                         onClick={(e) => e.stopPropagation()}
                     >
 

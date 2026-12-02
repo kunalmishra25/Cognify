@@ -177,7 +177,7 @@ const StudyChat = () => {
     };
 
     return (
-        <div className="h-[calc(100vh-136px)] md:h-screen w-full bg-transparent flex flex-col overflow-hidden">
+        <div className="h-[calc(100dvh-136px)] md:h-dvh w-full bg-transparent flex flex-col overflow-hidden">
 
             {/* Header */}
             <header className="shrink-0 bg-white/75 backdrop-blur-xl border-b border-gray-200/70 px-4 sm:px-6 py-3.5 z-30 shadow-[0_4px_20px_rgb(0,0,0,0.03)]">
@@ -253,29 +253,29 @@ const StudyChat = () => {
 
                     {/* Empty state */}
                     {!historyLoading && messages.length === 0 && (
-                        <div className="flex flex-col items-center justify-center text-center py-8 sm:py-12">
-                            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100/70 border border-indigo-200/60 shadow-sm flex items-center justify-center mb-5 text-[#6B82F6]">
-                                <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <div className="flex flex-col items-center justify-center text-center py-4 sm:py-12">
+                            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100/70 border border-indigo-200/60 shadow-sm flex items-center justify-center mb-4 sm:mb-5 text-[#6B82F6]">
+                                <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3zM19 14l1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14z" />
                                 </svg>
                             </div>
 
-                            <h2 className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
+                            <h2 className="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
                                 What would you like to learn?
                             </h2>
 
-                            <p className="text-sm sm:text-[15px] text-gray-500 mt-2 max-w-md font-medium leading-relaxed">
+                            <p className="text-xs sm:text-[15px] text-gray-500 mt-1.5 sm:mt-2 max-w-md font-medium leading-relaxed px-2">
                                 Ask Cognify AI to explain a concept, clarify a topic, or help you revise your study material.
                             </p>
 
                             {/* Suggested questions */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-8 w-full max-w-2xl">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 mt-6 sm:mt-8 w-full max-w-2xl">
                                 {SUGGESTED_PROMPTS.map((item) => (
                                     <button
                                         key={item.title}
                                         type="button"
                                         onClick={() => handleSelectPrompt(item.prompt)}
-                                        className="group text-left p-4 bg-white/75 backdrop-blur-xl border border-gray-200/75 hover:bg-white hover:border-[#6B82F6]/35 rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(107,130,246,0.12)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer flex items-center gap-3.5"
+                                        className="group text-left p-3.5 sm:p-4 bg-white/75 backdrop-blur-xl border border-gray-200/75 hover:bg-white hover:border-[#6B82F6]/35 rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(107,130,246,0.12)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer flex items-center gap-3 sm:gap-3.5"
                                     >
                                         <div className="w-10 h-10 rounded-xl bg-indigo-50/90 border border-indigo-100 text-[#6B82F6] group-hover:bg-gradient-to-br group-hover:from-[#6B82F6] group-hover:to-indigo-600 group-hover:text-white group-hover:border-transparent flex items-center justify-center shrink-0 transition-all duration-200">
                                             {item.icon}
@@ -309,9 +309,9 @@ const StudyChat = () => {
                                         }`}
                                 >
                                     <div
-                                        className={`max-w-[88%] sm:max-w-[80%] ${msg.role === "user"
-                                            ? "bg-gradient-to-br from-[#6B82F6] to-indigo-600 text-white px-4.5 py-3.5 rounded-2xl rounded-tr-sm shadow-[0_6px_20px_rgba(99,102,241,0.22)] ring-1 ring-white/20"
-                                            : "bg-white/80 backdrop-blur-xl border border-gray-200/75 text-gray-700 px-5 py-4 rounded-2xl rounded-tl-sm shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+                                        className={`max-w-[92%] sm:max-w-[80%] ${msg.role === "user"
+                                            ? "bg-gradient-to-br from-[#6B82F6] to-indigo-600 text-white px-4 py-3 sm:px-4.5 sm:py-3.5 rounded-2xl rounded-tr-sm shadow-[0_6px_20px_rgba(99,102,241,0.22)] ring-1 ring-white/20"
+                                            : "bg-white/80 backdrop-blur-xl border border-gray-200/75 text-gray-700 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl rounded-tl-sm shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
                                             }`}
                                     >
                                         {msg.role === "assistant" ? (
@@ -479,7 +479,7 @@ const StudyChat = () => {
                         </button>
                     </div>
 
-                    <p className="text-[11px] text-gray-400 text-center mt-2 font-medium">
+                    <p className="hidden sm:block text-[11px] text-gray-400 text-center mt-2 font-medium">
                         Press Enter to send, Shift + Enter for a new line · Answers use your saved study material
                     </p>
                 </form>

@@ -27,7 +27,9 @@ const Navbar = () => {
     ];
 
     const visibleLinks = navLinks;
-    const mobileBottomLinks = navLinks;
+    const mobileBottomLinks = navLinks.filter((link) =>
+        ['Dashboard', 'Upload', 'My Notes', 'Quiz Results', 'Profile'].includes(link.name)
+    );
 
     return (
         <>
@@ -87,7 +89,7 @@ const Navbar = () => {
                 </div>
             </nav>
 
-            <header className="fixed top-0 left-0 right-0 h-16 bg-white/80 backdrop-blur-md border-b border-gray-100 flex items-center justify-between px-6 z-50 md:hidden shadow-sm">
+            <header className="fixed top-0 left-0 right-0 h-16 bg-white/85 backdrop-blur-md border-b border-gray-100 flex items-center justify-between px-4 sm:px-6 z-50 md:hidden shadow-sm">
                 <Link to={isLoggedIn ? "/dashboard" : "/"} className="flex items-center transition-transform hover:scale-[1.02] duration-200">
                     <Logo className="h-8 w-auto" />
                 </Link>
@@ -104,23 +106,23 @@ const Navbar = () => {
             </header>
 
             {/* Mobile Bottom Navigation */}
-            <nav className="fixed bottom-0 left-0 right-0 h-[72px] bg-white/80 backdrop-blur-md border-t border-gray-100 flex items-center justify-around px-4 z-50 md:hidden shadow-[0_-4px_24px_rgba(0,0,0,0.04)] pb-safe">
+            <nav className="fixed bottom-0 left-0 right-0 h-[72px] bg-white/85 backdrop-blur-md border-t border-gray-100 grid grid-cols-5 items-center px-1.5 z-50 md:hidden shadow-[0_-4px_24px_rgba(0,0,0,0.04)] pb-safe">
                 {mobileBottomLinks.map((link) => {
                     const isActive = location.pathname === link.path || (link.path === '/StudyChat' && location.pathname.startsWith('/study-chat'));
                     return (
                         <Link
                             key={link.name}
                             to={link.path}
-                            className={`group flex flex-col items-center justify-center gap-1 px-2.5 py-1.5 rounded-2xl transition-all duration-200 ${isActive
+                            className={`group flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl transition-all duration-200 min-w-0 ${isActive
                                 ? 'text-[#6B82F6]'
                                 : 'text-gray-400 hover:text-[#6B82F6] hover:bg-[#6B82F6]/[0.06]'}`}
                         >
                             <div className={`p-1 rounded-xl transition-all duration-200 ${isActive ? 'bg-[#6B82F6]/10' : 'group-hover:bg-[#6B82F6]/10 group-hover:scale-105'}`}>
                                 {React.cloneElement(link.icon, {
-                                    className: `w-6 h-6 shrink-0 transition-colors duration-200 ${isActive ? 'text-[#6B82F6]' : 'text-gray-400 group-hover:text-[#6B82F6]'}`
+                                    className: `w-5 h-5 sm:w-6 sm:h-6 shrink-0 transition-colors duration-200 ${isActive ? 'text-[#6B82F6]' : 'text-gray-400 group-hover:text-[#6B82F6]'}`
                                 })}
                             </div>
-                            <span className={`text-[10px] font-bold tracking-tight transition-colors duration-200 ${isActive ? 'text-[#6B82F6]' : 'text-gray-400 group-hover:text-[#6B82F6]'}`}>
+                            <span className={`text-[10px] font-bold tracking-tight leading-none truncate max-w-full transition-colors duration-200 ${isActive ? 'text-[#6B82F6]' : 'text-gray-400 group-hover:text-[#6B82F6]'}`}>
                                 {link.name}
                             </span>
                         </Link>

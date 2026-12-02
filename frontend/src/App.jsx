@@ -25,7 +25,7 @@ const App = () => {
     return (
         <div className="flex min-h-screen overflow-x-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#f6f8ff] via-white to-white">
             {!hideNavbar && <Navbar />}
-            <main className={`flex-1 flex flex-col w-full min-h-screen transition-all duration-300 ${!hideNavbar ? 'md:ml-64 pt-16 pb-[72px] md:pt-0 md:pb-0' : ''}`}>
+            <main className={`flex-1 min-w-0 flex flex-col min-h-screen transition-all duration-300 ${!hideNavbar ? 'w-full md:ml-64 md:w-[calc(100%-16rem)] pt-16 pb-[72px] md:pt-0 md:pb-0' : 'w-full'}`}>
                 <Routes>
                     <Route path="/" element={<LandingPage />} />
                     <Route path="/login" element={<Login />} />

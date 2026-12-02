@@ -19,7 +19,7 @@ const LandingPage = () => {
     }
 
     return (
-        <div className="min-h-screen w-full flex flex-col relative bg-white text-gray-800">
+        <div className="min-h-screen w-full flex flex-col relative bg-white text-gray-800 overflow-x-hidden">
             {/* Background Decor */}
             <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
                 <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-50 rounded-full opacity-50 blur-3xl -translate-y-1/2 translate-x-1/3"></div>
@@ -111,8 +111,8 @@ const LandingPage = () => {
                 </div>
 
                 {/* AI Visualization Graphic Section */}
-                <div className="w-full max-w-5xl mx-auto mt-12 mb-16 md:mt-16 md:mb-20 relative px-4 sm:px-6 overflow-visible scale-90 sm:scale-100">
-                    <div className="relative flex items-center justify-center min-h-[350px] md:min-h-[400px]">
+                <div className="w-full max-w-5xl mx-auto mt-10 mb-14 md:mt-16 md:mb-20 relative px-4 sm:px-6 overflow-hidden sm:overflow-visible">
+                    <div className="relative flex items-center justify-center min-h-[320px] sm:min-h-[360px] md:min-h-[400px]">
                         {/* Central AI Circle */}
                         <div className="relative z-10 w-28 h-28 md:w-40 md:h-40 rounded-full bg-white border-[6px] border-blue-50 shadow-[0_0_50px_rgba(107,130,246,0.15)] flex items-center justify-center">
                             <span className="text-3xl md:text-5xl font-black text-[#6B82F6] tracking-tighter">AI</span>
@@ -134,7 +134,7 @@ const LandingPage = () => {
 
                         {/* Floating Nodes */}
                         {/* Top Left: Document */}
-                        <div className="absolute top-[10%] left-[10%] sm:top-[15%] sm:left-[20%] md:left-[25%] p-3 sm:p-4 bg-white rounded-2xl shadow-xl shadow-gray-100/50 border border-gray-50 -rotate-12 hover:rotate-0 transition-transform duration-500 group scale-90 sm:scale-100">
+                        <div className="absolute top-[6%] left-[6%] sm:top-[15%] sm:left-[20%] md:left-[25%] p-2.5 sm:p-4 bg-white rounded-2xl shadow-xl shadow-gray-100/50 border border-gray-100 -rotate-12 hover:rotate-0 transition-transform duration-500 group scale-85 sm:scale-100">
                             <div className="w-12 h-16 sm:w-16 sm:h-20 bg-blue-50 rounded-lg flex flex-col p-2 gap-1.5 overflow-hidden">
                                 <div className="w-full h-1.5 bg-blue-200/50 rounded-full"></div>
                                 <div className="w-4/5 h-1.5 bg-blue-200/50 rounded-full"></div>
@@ -143,7 +143,7 @@ const LandingPage = () => {
                         </div>
 
                         {/* Top Right: List */}
-                        <div className="absolute top-[10%] right-[10%] sm:top-[15%] sm:right-[20%] md:right-[25%] p-3 sm:p-4 bg-white rounded-2xl shadow-xl shadow-gray-100/50 border border-gray-50 rotate-12 hover:rotate-0 transition-transform duration-500 scale-90 sm:scale-100">
+                        <div className="absolute top-[6%] right-[6%] sm:top-[15%] sm:right-[20%] md:right-[25%] p-2.5 sm:p-4 bg-white rounded-2xl shadow-xl shadow-gray-100/50 border border-gray-100 rotate-12 hover:rotate-0 transition-transform duration-500 scale-85 sm:scale-100">
                             <div className="w-12 h-16 sm:w-16 sm:h-20 bg-green-50/30 rounded-lg flex flex-col p-2 gap-2.5">
                                 <div className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-green-500"></div><div className="flex-1 h-1 bg-gray-200 rounded-full"></div></div>
                                 <div className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full border border-gray-300"></div><div className="flex-1 h-1 bg-gray-200 rounded-full"></div></div>
@@ -151,17 +151,17 @@ const LandingPage = () => {
                         </div>
 
                         {/* Mid Left: WHAT IS AI? */}
-                        <div className="absolute top-[45%] left-[0%] sm:left-[5%] md:left-[10%] px-3 py-1.5 sm:px-4 sm:py-2 bg-amber-50 rounded-xl border border-amber-100 shadow-md -rotate-6 hover:rotate-0 transition-all scale-90 sm:scale-100">
+                        <div className="absolute top-[42%] left-2 sm:top-[45%] sm:left-[5%] md:left-[10%] px-3 py-1.5 sm:px-4 sm:py-2 bg-amber-50 rounded-xl border border-amber-100 shadow-md -rotate-6 hover:rotate-0 transition-all z-20">
                             <span className="text-[10px] sm:text-[12px] font-black text-amber-700 tracking-tight">WHAT IS AI?</span>
                         </div>
 
                         {/* Mid Right: ARTIFICIAL INTELLIGENCE */}
-                        <div className="absolute top-[50%] right-[0%] sm:right-[5%] md:right-[10%] px-3 py-1.5 sm:px-4 sm:py-2 bg-emerald-50 rounded-xl border border-emerald-100 shadow-md rotate-6 hover:rotate-0 transition-all scale-90 sm:scale-100">
-                            <span className="text-[10px] sm:text-[12px] font-black text-emerald-700 tracking-tight uppercase">Artificial Intelligence</span>
+                        <div className="absolute top-[58%] right-2 sm:top-[50%] sm:right-[5%] md:right-[10%] px-2.5 py-1.5 sm:px-4 sm:py-2 bg-emerald-50 rounded-xl border border-emerald-100 shadow-md rotate-6 hover:rotate-0 transition-all z-20 max-w-[140px] sm:max-w-none text-center">
+                            <span className="text-[9px] sm:text-[12px] font-black text-emerald-700 tracking-tight uppercase">Artificial Intelligence</span>
                         </div>
 
                         {/* Bottom: PDF */}
-                        <div className="absolute bottom-[10%] left-[35%] sm:left-[40%] px-4 py-2 sm:px-5 sm:py-3 bg-rose-500 text-white rounded-2xl shadow-lg shadow-rose-200 rotate-12 hover:rotate-0 transition-all flex items-center justify-center scale-90 sm:scale-100">
+                        <div className="absolute bottom-[5%] left-1/2 -translate-x-1/2 sm:bottom-[10%] sm:left-[40%] sm:translate-x-0 px-4 py-2 sm:px-5 sm:py-3 bg-rose-500 text-white rounded-2xl shadow-lg shadow-rose-200 rotate-12 hover:rotate-0 transition-all flex items-center justify-center z-20">
                             <span className="text-[12px] sm:text-[14px] font-black tracking-widest">PDF</span>
                         </div>
                     </div>

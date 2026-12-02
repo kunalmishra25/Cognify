@@ -73,7 +73,7 @@ const ViewSummary = () => {
                         </svg>
                     </div>
                 ) : !summary ? (
-                    <div className="text-center bg-white/60 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] border border-white/80 w-full max-w-lg mx-auto shadow-[0_8px_30px_rgb(0,0,0,0.04)] mt-10">
+                    <div className="text-center bg-white/75 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] border border-gray-200/70 w-full max-w-lg mx-auto shadow-[0_8px_30px_rgb(0,0,0,0.04)] mt-10">
                         <h3 className="text-xl sm:text-2xl font-bold text-gray-800 mb-3 tracking-tight">Summary Not Found</h3>
                         <p className="text-gray-500 mb-8 text-[14px] sm:text-[16px] leading-relaxed">
                             We couldn't find the study notes you were looking for.
@@ -89,8 +89,8 @@ const ViewSummary = () => {
                     <div className="flex-1 flex flex-col w-full">
 
                         {/* Document Header Panel */}
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                            <div className="flex items-start gap-4 overflow-hidden">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 min-w-0">
+                            <div className="flex items-start gap-3 sm:gap-4 min-w-0 flex-1">
                                 <div className="w-12 h-12 rounded-xl bg-red-50 text-red-500 flex items-center justify-center shrink-0 border border-red-100/50 shadow-sm">
                                     <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                                         <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
@@ -122,7 +122,7 @@ const ViewSummary = () => {
                         </div>
 
                         {/* Summary Notes Card */}
-                        <div className="bg-white/70 backdrop-blur-xl border border-white/80 p-6 sm:p-10 md:p-12 rounded-[2rem] sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-left relative overflow-hidden">
+                        <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 p-6 sm:p-10 md:p-12 rounded-[2rem] sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-left relative overflow-hidden">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-bl-[100px] -z-10 opacity-50"></div>
 
                             {/* Structured text container */}

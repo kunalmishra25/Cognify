@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+.markdown-content {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
 .markdown-content h1 {
   font-size: 1.75rem;
   font-weight: 800;

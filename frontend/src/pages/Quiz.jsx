@@ -35,7 +35,7 @@ const Quiz = () => {
     if (loading) {
         return (
             <div className="h-full min-h-screen w-full bg-transparent flex flex-col justify-center items-center py-20">
-                <div className="flex flex-col items-center gap-4 bg-white/60 backdrop-blur-xl p-8 rounded-3xl border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+                <div className="flex flex-col items-center gap-4 bg-white/75 backdrop-blur-xl p-8 rounded-3xl border border-gray-200/70 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                     <svg className="animate-spin h-10 w-10 text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -60,7 +60,7 @@ const Quiz = () => {
                         Back to My Notes
                     </button>
                     <div className="flex-1 flex items-center justify-center pb-20">
-                        <div className="text-center bg-white/60 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] border border-white/80 w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+                        <div className="text-center bg-white/75 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] border border-gray-200/70 w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                             <div className="w-20 h-20 bg-gradient-to-br from-purple-50 to-fuchsia-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-white text-4xl">❓</div>
                             <h3 className="text-xl sm:text-2xl font-bold text-gray-800 mb-3 tracking-tight">Quiz Not Found</h3>
                             <p className="text-gray-500 mb-8 text-[14px] sm:text-[16px] leading-relaxed">We couldn't load this quiz. Please go back and try again.</p>
@@ -119,7 +119,7 @@ const Quiz = () => {
                         </div>
 
                         {/* Result Card */}
-                        <div className="bg-white/70 backdrop-blur-xl border border-white/80 p-8 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center relative overflow-hidden">
+                        <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 p-8 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center relative overflow-hidden">
                             <div className="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-purple-100/50 to-indigo-100/30 rounded-bl-[100px] -z-10 opacity-70"></div>
 
                             <p className="text-[13px] font-bold uppercase tracking-widest text-gray-400 mb-3">Your Score</p>
@@ -262,13 +262,13 @@ const Quiz = () => {
 
                 {/* Main Quiz Card */}
                 <div className="w-full max-w-2xl flex flex-col">
-                    <div className="bg-white/70 backdrop-blur-xl border border-white/80 p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative overflow-hidden mb-4">
+                    <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative overflow-hidden mb-4">
 
                         {/* Decorative shape */}
                         <div className="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-purple-100/50 to-indigo-100/30 rounded-bl-[100px] -z-10 opacity-70"></div>
 
                         {/* Question Badge */}
-                        <div className="flex items-center justify-between mb-6">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
                             <span className="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg bg-purple-50 text-purple-600 border border-purple-100">
                                 Question {currentQuestion + 1}
                             </span>
@@ -278,7 +278,7 @@ const Quiz = () => {
                         </div>
 
                         {/* Question Text */}
-                        <h2 className="text-lg sm:text-xl font-bold text-gray-800 leading-relaxed tracking-tight mb-8">
+                        <h2 className="text-base sm:text-xl font-bold text-gray-800 leading-relaxed tracking-tight mb-6 sm:mb-8 break-words">
                             {currentQuizQuestion.question}
                         </h2>
 
@@ -290,7 +290,7 @@ const Quiz = () => {
                                     <button
                                         key={index}
                                         onClick={() => setSelectedAnswer(option)}
-                                        className={`w-full flex items-center gap-4 p-4 sm:p-4.5 text-left rounded-2xl border font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer ${isSelected
+                                        className={`w-full flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4.5 text-left rounded-2xl border font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer ${isSelected
                                             ? "border-purple-400 bg-purple-50/80 text-purple-900 shadow-[0_2px_12px_rgba(168,85,247,0.15)]"
                                             : "border-gray-200/80 bg-white/60 hover:bg-white/90 hover:border-gray-300 text-gray-700"
                                             }`}
@@ -301,7 +301,7 @@ const Quiz = () => {
                                             }`}>
                                             {optionLabels[index]}
                                         </span>
-                                        <span className="leading-snug">{option}</span>
+                                        <span className="leading-snug break-words min-w-0">{option}</span>
                                     </button>
                                 );
                             })}
@@ -314,7 +314,7 @@ const Quiz = () => {
                         <button
                             disabled={!selectedAnswer || isSaving}
                             onClick={handleNext}
-                            className="inline-flex items-center gap-2 px-7 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 shadow-[0_4px_14px_rgba(168,85,247,0.3)] hover:shadow-[0_6px_18px_rgba(168,85,247,0.45)] cursor-pointer"
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 shadow-[0_4px_14px_rgba(168,85,247,0.3)] hover:shadow-[0_6px_18px_rgba(168,85,247,0.45)] cursor-pointer"
                         >
                             {isSaving
                                 ? "Saving Result..."

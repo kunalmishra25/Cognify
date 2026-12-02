@@ -58,7 +58,7 @@ const QuizResults = () => {
     if (error) {
         return (
             <div className="h-full min-h-screen w-full bg-transparent flex items-center justify-center px-4">
-                <div className="text-center bg-white/60 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] border border-white/80 w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+                <div className="text-center bg-white/75 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] border border-gray-200/70 w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                     <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-white">
                         <svg className="w-8 h-8 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
@@ -88,7 +88,7 @@ const QuizResults = () => {
                 {attempts.length === 0 ? (
 
                     /* Empty State */
-                    <div className="text-center bg-white/60 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] sm:rounded-[2.5rem] border border-white/80 w-full max-w-lg mx-auto shadow-[0_8px_30px_rgb(0,0,0,0.04)] mt-10">
+                    <div className="text-center bg-white/75 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] sm:rounded-[2.5rem] border border-gray-200/70 w-full max-w-lg mx-auto shadow-[0_8px_30px_rgb(0,0,0,0.04)] mt-10">
                         <div className="w-20 h-20 bg-gradient-to-br from-purple-50 to-indigo-50 rounded-full shadow-inner flex items-center justify-center mx-auto mb-6 border border-white">
                             <svg className="w-10 h-10 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
@@ -112,9 +112,9 @@ const QuizResults = () => {
                     <div className="flex flex-col gap-6 md:gap-8">
 
                         {/* Stats Cards */}
-                        <div className="grid grid-cols-3 gap-3 md:gap-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
 
-                            <div className="bg-white/60 backdrop-blur-xl border border-white/80 rounded-[1.25rem] sm:rounded-[1.5rem] p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-1">
+                            <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-[1.25rem] sm:rounded-[1.5rem] p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-1">
                                 <div className="w-8 h-8 rounded-lg bg-indigo-50 text-[#6B82F6] flex items-center justify-center mb-2">
                                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -125,7 +125,7 @@ const QuizResults = () => {
                                 <span className="text-[11px] text-gray-400 font-medium">Quizzes completed</span>
                             </div>
 
-                            <div className="bg-white/60 backdrop-blur-xl border border-white/80 rounded-[1.25rem] sm:rounded-[1.5rem] p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-1">
+                            <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-[1.25rem] sm:rounded-[1.5rem] p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-1">
                                 <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-500 flex items-center justify-center mb-2">
                                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -136,7 +136,7 @@ const QuizResults = () => {
                                 <span className="text-[11px] text-gray-400 font-medium">Across all attempts</span>
                             </div>
 
-                            <div className="bg-white/60 backdrop-blur-xl border border-white/80 rounded-[1.25rem] sm:rounded-[1.5rem] p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-1">
+                            <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-[1.25rem] sm:rounded-[1.5rem] p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-1">
                                 <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-500 flex items-center justify-center mb-2">
                                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
@@ -150,7 +150,7 @@ const QuizResults = () => {
                         </div>
 
                         {/* Attempts List */}
-                        <div className="bg-white/60 backdrop-blur-xl border border-white/80 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col">
+                        <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col">
                             <div className="flex items-center justify-between mb-5 sm:mb-6">
                                 <h3 className="text-lg sm:text-xl font-bold text-gray-800">Recent Quiz Attempts</h3>
                                 <span className="text-[11px] font-bold text-[#6B82F6] bg-indigo-50/60 px-2.5 py-1 rounded-full uppercase tracking-wider">
@@ -211,7 +211,7 @@ const QuizResults = () => {
                                             {attempt.quizId?._id && (
                                                 <button
                                                     onClick={() => navigate(`/quiz/${attempt.quizId._id}`)}
-                                                    className="flex items-center gap-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-[12px] font-semibold px-3.5 py-1.5 rounded-xl shadow-[0_4px_12px_rgba(99,102,241,0.25)] hover:shadow-[0_4px_16px_rgba(99,102,241,0.4)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] transition-all duration-200 shrink-0 cursor-pointer"
+                                                    className="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-[12px] font-semibold px-3.5 py-2 sm:py-1.5 rounded-xl shadow-[0_4px_12px_rgba(99,102,241,0.25)] hover:shadow-[0_4px_16px_rgba(99,102,241,0.4)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] transition-all duration-200 shrink-0 cursor-pointer"
                                                 >
                                                     Retake
                                                     <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">

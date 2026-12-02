@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
@@ -11,6 +11,13 @@ const Profile = () => {
     const [showLogoutModal, setShowLogoutModal] = useState(false);
     const [fullname, setFullname] = useState(user?.fullname || '');
     const [saving, setSaving] = useState(false);
+    const [status, setStatus] = useState(null);
+
+    useEffect(() => {
+        if (!status) return;
+        const timer = setTimeout(() => setStatus(null), 3500);
+        return () => clearTimeout(timer);
+    }, [status]);
 
     const userInitial = user?.fullname
         ? user.fullname.trim()[0].toUpperCase()
@@ -26,11 +33,13 @@ const Profile = () => {
         const trimmedName = fullname.trim();
 
         if (!trimmedName) {
+            setStatus({ type: 'error', message: 'Full name cannot be empty.' });
             return;
         }
 
         try {
             setSaving(true);
+            setStatus(null);
 
             const response = await axios.put(
                 `${API_BASE_URL}/auth/profile`,
@@ -43,12 +52,17 @@ const Profile = () => {
             );
 
             setUser(response.data.user);
+            setStatus({ type: 'success', message: 'Profile updated successfully.' });
 
         } catch (error) {
             console.error(
                 "Profile update failed:",
                 error.response?.data || error.message
             );
+            setStatus({
+                type: 'error',
+                message: error.response?.data?.message || 'Failed to update profile. Please try again.'
+            });
         } finally {
             setSaving(false);
         }
@@ -70,7 +84,7 @@ const Profile = () => {
                 </div>
 
                 {/* Profile Card */}
-                <div className="bg-white/70 backdrop-blur-xl border border-white/80 rounded-3xl p-6 sm:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-8">
+                <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-3xl p-6 sm:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-8">
 
                     {/* User Summary Header */}
                     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left border-b border-gray-100 pb-8">
@@ -138,29 +152,56 @@ const Profile = () => {
                         </div>
                     </div>
 
-                    {/* Save Button */}
-                    <div className="flex justify-end">
+                    {/* Save Button & Feedback */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="min-h-[36px] flex items-center">
+                            {status && (
+                                <div
+                                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border ${status.type === 'success'
+                                        ? 'bg-emerald-50 border-emerald-200/80 text-emerald-700'
+                                        : 'bg-red-50 border-red-200/80 text-red-600'
+                                        }`}
+                                >
+                                    {status.type === 'success' ? (
+                                        <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    ) : (
+                                        <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    )}
+                                    <span>{status.message}</span>
+                                </div>
+                            )}
+                        </div>
 
                         <button
                             onClick={handleUpdateProfile}
                             disabled={saving || !fullname.trim()}
-                            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0 shadow-sm"
                         >
-                            {saving ? 'Saving...' : 'Save Changes'}
+                            {saving && (
+                                <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            )}
+                            <span>{saving ? 'Saving...' : 'Save Changes'}</span>
                         </button>
 
                     </div>
 
                     {/* Logout Footer */}
-                    <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 
-                        <p className="text-xs text-gray-400 font-medium">
+                        <p className="text-xs text-gray-400 font-medium text-center sm:text-left">
                             Need to exit your account?
                         </p>
 
                         <button
                             onClick={() => setShowLogoutModal(true)}
-                            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-50 text-red-600 font-semibold hover:bg-red-100 transition-all text-sm cursor-pointer"
+                            className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-red-50 text-red-600 font-semibold hover:bg-red-100 transition-all text-sm cursor-pointer"
                         >
                             <svg
                                 className="w-4 h-4"

@@ -72,7 +72,7 @@ const FlashcardsPage = () => {
     if (loading) {
         return (
             <div className="h-full min-h-screen w-full bg-transparent flex flex-col justify-center items-center py-20">
-                <div className="flex flex-col items-center gap-4 bg-white/60 backdrop-blur-xl p-8 rounded-3xl border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+                <div className="flex flex-col items-center gap-4 bg-white/75 backdrop-blur-xl p-8 rounded-3xl border border-gray-200/70 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                     <svg className="animate-spin h-10 w-10 text-amber-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -98,7 +98,7 @@ const FlashcardsPage = () => {
                     </button>
 
                     <div className="flex-1 flex flex-col items-center justify-center w-full pb-20">
-                        <div className="text-center bg-white/60 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] sm:rounded-[2.5rem] border border-white/80 w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+                        <div className="text-center bg-white/75 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] sm:rounded-[2.5rem] border border-gray-200/70 w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                             <div className="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-full shadow-inner flex items-center justify-center mx-auto mb-6 sm:mb-8 border border-white">
                                 <svg className="w-10 h-10 sm:w-12 sm:h-12 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
                             </div>
@@ -145,7 +145,7 @@ const FlashcardsPage = () => {
                         </div>
 
                         {/* Summary Card */}
-                        <div className="bg-white/70 backdrop-blur-xl border border-white/80 p-8 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center relative overflow-hidden">
+                        <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 p-8 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center relative overflow-hidden">
                             <div className="w-20 h-20 bg-gradient-to-br from-amber-50 to-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-white text-4xl shadow-inner">
                                 👏
                             </div>
@@ -230,25 +230,26 @@ const FlashcardsPage = () => {
                         onClick={() => setIsFlipped(!isFlipped)}
                     >
                         {/* 3D Flipping Card Container */}
-                        <div className={`w-full min-h-[320px] sm:min-h-[360px] transition-transform duration-500 transform-style-3d relative ${isFlipped ? 'rotate-y-180' : ''}`}>
+                        <div className={`w-full min-h-[340px] sm:min-h-[380px] transition-transform duration-500 transform-style-3d relative ${isFlipped ? 'rotate-y-180' : ''}`}>
 
                             {/* FRONT SIDE: QUESTION */}
-                            <div className="absolute inset-0 w-full h-full backface-hidden bg-white/70 backdrop-blur-xl border border-white/80 p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between overflow-hidden">
+                            <div className="absolute inset-0 w-full h-full backface-hidden bg-white/75 backdrop-blur-xl border border-gray-200/70 p-5 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between overflow-hidden">
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-amber-100/50 to-indigo-100/30 rounded-bl-[100px] -z-10 opacity-70"></div>
 
                                 {/* Question Header */}
-                                <div className="flex items-center justify-between">
+                                <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
                                     <span className="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg bg-amber-50 text-amber-600 border border-amber-100">
                                         Question {currentCard + 1}
                                     </span>
                                     <span className="text-[12px] text-gray-400 font-medium group-hover:text-amber-600 transition-colors">
-                                        Click or press Space to flip
+                                        <span className="sm:hidden">Tap card to flip</span>
+                                        <span className="hidden sm:inline">Click or press Space to flip</span>
                                     </span>
                                 </div>
 
                                 {/* Question Content */}
-                                <div className="my-auto py-6 text-center">
-                                    <h2 className="text-xl sm:text-2xl font-extrabold text-gray-800 leading-relaxed tracking-tight">
+                                <div className="my-auto py-4 sm:py-6 text-center overflow-y-auto min-h-0">
+                                    <h2 className="text-lg sm:text-2xl font-extrabold text-gray-800 leading-relaxed tracking-tight break-words">
                                         {cardData.question}
                                     </h2>
                                 </div>
@@ -272,22 +273,23 @@ const FlashcardsPage = () => {
                             </div>
 
                             {/* BACK SIDE: ANSWER */}
-                            <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-white/85 backdrop-blur-xl border border-amber-200/70 p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between overflow-hidden">
+                            <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-white/85 backdrop-blur-xl border border-amber-200/70 p-5 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between overflow-hidden">
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-indigo-100/60 to-purple-100/30 rounded-bl-[100px] -z-10 opacity-70"></div>
 
                                 {/* Answer Header */}
-                                <div className="flex items-center justify-between">
+                                <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
                                     <span className="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg bg-indigo-50 text-indigo-600 border border-indigo-100">
                                         Answer
                                     </span>
                                     <span className="text-[12px] text-gray-400 font-medium">
-                                        Click card to flip back
+                                        <span className="sm:hidden">Tap to flip back</span>
+                                        <span className="hidden sm:inline">Click card to flip back</span>
                                     </span>
                                 </div>
 
                                 {/* Answer Text */}
-                                <div className="my-auto py-6 text-center">
-                                    <p className="text-base sm:text-xl font-medium leading-relaxed text-gray-800">
+                                <div className="my-auto py-4 sm:py-6 text-center overflow-y-auto min-h-0">
+                                    <p className="text-base sm:text-xl font-medium leading-relaxed text-gray-800 break-words">
                                         {cardData.answer}
                                     </p>
                                 </div>
@@ -310,14 +312,14 @@ const FlashcardsPage = () => {
                     </div>
 
                     {/* Bottom Controls Row: Previous & Next */}
-                    <div className="flex items-center justify-between w-full mt-6 gap-4">
+                    <div className="flex items-center justify-between w-full mt-6 gap-3 sm:gap-4">
                         <button
                             disabled={currentCard === 0}
                             onClick={() => {
                                 setCurrentCard(currentCard - 1);
                                 setIsFlipped(false);
                             }}
-                            className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/80 border border-gray-200 text-gray-700 font-semibold text-sm hover:bg-white hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 shadow-sm cursor-pointer"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-white/80 border border-gray-200 text-gray-700 font-semibold text-sm hover:bg-white hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 shadow-sm cursor-pointer"
                         >
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -334,7 +336,7 @@ const FlashcardsPage = () => {
                                     setDeckCompleted(true);
                                 }
                             }}
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-indigo-600 hover:from-amber-600 hover:to-indigo-700 text-white font-semibold text-sm transition-all duration-200 shadow-[0_4px_14px_rgba(245,158,11,0.35)] cursor-pointer"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-indigo-600 hover:from-amber-600 hover:to-indigo-700 text-white font-semibold text-sm transition-all duration-200 shadow-[0_4px_14px_rgba(245,158,11,0.35)] cursor-pointer"
                         >
                             {currentCard === totalCards - 1 ? "Finish Deck" : "Next"}
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

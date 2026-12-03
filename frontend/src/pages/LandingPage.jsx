@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Logo from '../components/Logo';
+import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 
 
@@ -168,7 +169,7 @@ const LandingPage = () => {
                 </div>
 
                 {/* Features Section */}
-                <div className="w-full max-w-7xl mx-auto px-6 py-10">
+                <div id="features" className="w-full max-w-7xl mx-auto px-6 py-10">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {/* Smart Uploads */}
                         <div className="p-8 rounded-[2rem] bg-white border border-gray-50 shadow-[0_10px_40px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] transition-all duration-500 hover:-translate-y-2 group flex flex-col items-center text-center">
@@ -224,6 +225,7 @@ const LandingPage = () => {
                     </div>
                 </div>
             </main>
+            <Footer />
         </div>
 
     );

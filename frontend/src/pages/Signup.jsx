@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Logo from '../components/Logo';
+import Footer from '../components/Footer';
 import authLogo from '../assets/logo_bgremove.png';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
@@ -68,7 +69,8 @@ const Signup = () => {
 
 
     return (
-        <div className="min-h-screen w-full flex flex-col md:flex-row overflow-x-hidden bg-white">
+        <div className="min-h-screen w-full flex flex-col bg-white overflow-x-hidden">
+            <div className="w-full min-h-screen flex flex-col md:flex-row">
             {/* LEFT SIDE - Blue area */}
             <div className="hidden md:flex md:w-5/12 relative flex-col justify-between text-white overflow-hidden shrink-0">
                 <div className="absolute inset-0 z-0 bg-[#5b75f0] overflow-hidden">
@@ -149,7 +151,7 @@ const Signup = () => {
             </div>
 
             {/* RIGHT SIDE - Form area */}
-            <div className="w-full md:w-7/12 bg-white px-6 py-10 md:p-10 lg:p-12 flex flex-col justify-center relative min-h-screen md:h-full">
+            <div className="w-full md:w-7/12 bg-white px-6 py-10 md:p-10 lg:p-12 flex flex-col justify-center relative min-h-screen md:min-h-0">
                 <div className="max-w-md mx-auto w-full">
                     <Link to="/" className="inline-flex md:hidden mb-6">
                         <Logo src={authLogo} className="h-12 w-12" />
@@ -263,6 +265,8 @@ const Signup = () => {
                     </p>
                 </div>
             </div>
+            </div>
+            <Footer />
         </div>
     );
 }

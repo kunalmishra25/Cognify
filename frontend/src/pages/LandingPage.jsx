@@ -41,12 +41,12 @@ const LandingPage = () => {
             </div>
 
             {/* Header */}
-            <header className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex justify-between items-center relative z-20">
-                <div className="flex items-center gap-3">
-                    <Logo className="h-10 sm:h-14 md:h-16 w-auto max-w-[150px] sm:max-w-[190px]" />
-                </div>
+            <header className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 flex justify-between items-center relative z-20">
+                <Link to="/" className="flex items-center gap-3">
+                    <Logo className="h-10 sm:h-13 md:h-14 w-auto max-w-[140px] sm:max-w-[180px]" />
+                </Link>
 
-                <div className="flex items-center gap-6">
+                <div className="flex items-center gap-4 sm:gap-6">
                     <Link
                         to="/login"
                         className="hidden sm:block text-[15px] font-semibold text-gray-600 hover:text-[#6B82F6] transition-colors"
@@ -56,7 +56,7 @@ const LandingPage = () => {
 
                     <Link
                         to="/signup"
-                        className="text-[15px] font-medium text-white bg-[#6B82F6] hover:bg-[#5B72E2] px-6 py-2.5 rounded-full shadow-lg shadow-[#6B82F6]/30 transition-all hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
+                        className="text-sm sm:text-[15px] font-semibold text-white bg-[#6B82F6] hover:bg-[#5B72E2] px-4 sm:px-6 py-2 sm:py-2.5 rounded-full shadow-lg shadow-[#6B82F6]/30 transition-all hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
                     >
                         Start for Free
                     </Link>
@@ -64,11 +64,16 @@ const LandingPage = () => {
             </header>
 
             {/* Main Hero */}
-            <main className="flex-1 w-full flex flex-col items-center relative z-10 pt-10 pb-20">
+            <main className="flex-1 w-full flex flex-col items-center relative z-10 pt-8 sm:pt-10 pb-20">
 
                 {/* Hero Text */}
                 <div className="max-w-4xl mx-auto px-6 text-center">
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-black text-gray-900 leading-[1.1] tracking-tight mb-8">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50/90 border border-indigo-100 text-[#6B82F6] text-xs font-bold uppercase tracking-wider mb-6">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#6B82F6]"></span>
+                        AI-Powered Study Workspace
+                    </div>
+
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-black text-gray-900 leading-[1.1] tracking-tight mb-6 sm:mb-8">
                         Your Personal AI <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6B82F6] to-indigo-500">
                             Learning Companion
@@ -172,7 +177,7 @@ const LandingPage = () => {
                 <div id="features" className="w-full max-w-7xl mx-auto px-6 py-10">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {/* Smart Uploads */}
-                        <div className="p-8 rounded-[2rem] bg-white border border-gray-50 shadow-[0_10px_40px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] transition-all duration-500 hover:-translate-y-2 group flex flex-col items-center text-center">
+                        <div className="p-8 rounded-[2rem] bg-white/80 backdrop-blur-sm border border-gray-200/70 hover:border-[#6B82F6]/30 shadow-[0_10px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(107,130,246,0.08)] transition-all duration-500 hover:-translate-y-2 group flex flex-col items-center text-center">
                             <div className="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-7 h-7 text-[#6B82F6]">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
@@ -185,7 +190,7 @@ const LandingPage = () => {
                         </div>
 
                         {/* Auto-Summaries */}
-                        <div className="p-8 rounded-[2rem] bg-white border border-gray-50 shadow-[0_10px_40px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] transition-all duration-500 hover:-translate-y-2 group flex flex-col items-center text-center">
+                        <div className="p-8 rounded-[2rem] bg-white/80 backdrop-blur-sm border border-gray-200/70 hover:border-[#6B82F6]/30 shadow-[0_10px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(107,130,246,0.08)] transition-all duration-500 hover:-translate-y-2 group flex flex-col items-center text-center">
                             <div className="w-14 h-14 rounded-2xl bg-indigo-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-7 h-7 text-indigo-500">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
@@ -198,7 +203,7 @@ const LandingPage = () => {
                         </div>
 
                         {/* Dynamic Quizzes */}
-                        <div className="p-8 rounded-[2rem] bg-white border border-gray-50 shadow-[0_10px_40px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] transition-all duration-500 hover:-translate-y-2 group flex flex-col items-center text-center">
+                        <div className="p-8 rounded-[2rem] bg-white/80 backdrop-blur-sm border border-gray-200/70 hover:border-[#6B82F6]/30 shadow-[0_10px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(107,130,246,0.08)] transition-all duration-500 hover:-translate-y-2 group flex flex-col items-center text-center">
                             <div className="w-14 h-14 rounded-2xl bg-purple-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-7 h-7 text-purple-500">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -211,7 +216,7 @@ const LandingPage = () => {
                         </div>
 
                         {/* Flashcards */}
-                        <div className="p-8 rounded-[2rem] bg-white border border-gray-50 shadow-[0_10px_40px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] transition-all duration-500 hover:-translate-y-2 group flex flex-col items-center text-center">
+                        <div className="p-8 rounded-[2rem] bg-white/80 backdrop-blur-sm border border-gray-200/70 hover:border-[#6B82F6]/30 shadow-[0_10px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(107,130,246,0.08)] transition-all duration-500 hover:-translate-y-2 group flex flex-col items-center text-center">
                             <div className="w-14 h-14 rounded-2xl bg-rose-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-7 h-7 text-rose-500">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 6.878V6a2.25 2.25 0 0 1 2.25-2.25h7.5A2.25 2.25 0 0 1 18 6v.878m-12 0c.235-.083.487-.128.75-.128h10.5c.263 0 .515.045.75.128m-12 0A2.25 2.25 0 0 0 4.5 9v.878m13.5-3A2.25 2.25 0 0 1 19.5 9v.878m-15 0a2.25 2.25 0 0 0-1.5 2.122v.878m16.5-3a2.25 2.25 0 0 1 1.5 2.122v.878m-18 0c.235-.083.487-.128.75-.128h15c.263 0 .515.045.75.128m-16.5 0A2.25 2.25 0 0 0 2.25 15v.878m16.5-3a2.25 2.25 0 0 1 1.5 2.122v.878m-18 0A2.25 2.25 0 0 0 4.5 18v.25c0 .414.336.75.75.75h13.5a.75.75 0 0 0 .75-.75V18a2.25 2.25 0 0 0-1.5-2.122m-15 0A2.25 2.25 0 0 1 4.5 15v-.878m15 0A2.25 2.25 0 0 0 18 12v-.878" />

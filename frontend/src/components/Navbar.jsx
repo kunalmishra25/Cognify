@@ -77,7 +77,7 @@ const Navbar = () => {
 
                 {/* Bottom action area (User Profile) */}
                 <div className="p-4 shrink-0 mb-4 border-t border-gray-100">
-                    <div className="flex items-center gap-3 w-full p-2.5 rounded-xl border border-transparent hover:bg-[#6B82F6]/[0.06] hover:border-[#6B82F6]/15 transition-all duration-200 group mt-2 cursor-pointer">
+                    <Link to="/profile" className="flex items-center gap-3 w-full p-2.5 rounded-xl border border-transparent hover:bg-[#6B82F6]/[0.06] hover:border-[#6B82F6]/15 transition-all duration-200 group mt-2 cursor-pointer">
                         <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-[#6B82F6]/20 to-[#6B82F6]/10 text-[#6B82F6] border border-[#6B82F6]/20 group-hover:border-[#6B82F6]/40 group-hover:scale-105 group-hover:shadow-sm transition-all duration-200">
                             <span className="font-bold text-[14px]">{userInitials}</span>
                         </div>
@@ -85,7 +85,7 @@ const Navbar = () => {
                             <span className="text-[14px] font-bold text-gray-800 truncate max-w-[110px] group-hover:text-[#6B82F6] transition-colors">{userName}</span>
                             <span className="text-[12px] text-gray-500 truncate max-w-[110px]">{userEmail || 'Free Plan'}</span>
                         </div>
-                    </div>
+                    </Link>
                 </div>
             </nav>
 

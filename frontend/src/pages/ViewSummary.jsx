@@ -2,6 +2,7 @@ import axios from 'axios';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import API_BASE_URL from '../config';
 
 const ViewSummary = () => {
@@ -107,7 +108,18 @@ const ViewSummary = () => {
                             </div>
 
                             {/* Action Toolbar Buttons */}
-                            <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
+                            <div className="flex flex-wrap items-center gap-2 self-start sm:self-center shrink-0">
+                                <button
+                                    onClick={() => navigate(`/study-chat/${id}`, { state: { note: summary } })}
+                                    className="inline-flex items-center gap-2 bg-white hover:bg-indigo-50/80 text-gray-700 hover:text-[#6B82F6] border border-gray-200/80 hover:border-[#6B82F6]/30 text-[13px] font-bold px-3.5 py-2.5 rounded-xl shadow-xs transition-all duration-200 cursor-pointer"
+                                    title="Ask AI about this note"
+                                >
+                                    <svg className="w-4 h-4 text-[#6B82F6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
+                                    </svg>
+                                    <span>Ask AI</span>
+                                </button>
+
                                 <button
                                     onClick={handledownload}
                                     className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-[13px] font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-indigo-100 transition-all duration-300 cursor-pointer group relative"
@@ -127,7 +139,7 @@ const ViewSummary = () => {
 
                             {/* Structured text container */}
                             <div className="markdown-content">
-                                <ReactMarkdown>
+                                <ReactMarkdown remarkPlugins={[remarkGfm]}>
                                     {summary.summary}
                                 </ReactMarkdown>
                             </div>

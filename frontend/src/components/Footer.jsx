@@ -8,13 +8,6 @@ const Footer = () => {
     const currentYear = new Date().getFullYear();
     const isAuthPage = location.pathname === '/login' || location.pathname === '/signup';
 
-    const scrollToSection = (sectionId) => {
-        const el = document.getElementById(sectionId);
-        if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
-
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };

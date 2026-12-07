@@ -1,10 +1,11 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 
 const Dashboard = () => {
-
+    const navigate = useNavigate();
+    const [loading, setLoading] = useState(true);
     const [stats, setStats] = useState({
         documents: 0,
         flashcards: 0,
@@ -25,6 +26,8 @@ const Dashboard = () => {
 
             } catch (error) {
                 console.log(error);
+            } finally {
+                setLoading(false);
             }
         }
         getStats()
@@ -49,15 +52,27 @@ const Dashboard = () => {
                 <div className="grid grid-cols-3 gap-2.5 sm:gap-4 md:gap-6">
                     <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-[1.15rem] sm:rounded-[1.5rem] p-3 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col min-w-0">
                         <span className="text-gray-500 text-[10px] sm:text-sm font-semibold mb-1 uppercase tracking-normal sm:tracking-wider truncate">Documents</span>
-                        <span className="text-xl sm:text-3xl font-black text-gray-800">{stats.documents}</span>
+                        {loading ? (
+                            <div className="h-7 sm:h-9 w-12 bg-gray-200/70 rounded-lg animate-pulse" />
+                        ) : (
+                            <span className="text-xl sm:text-3xl font-black text-gray-800">{stats.documents}</span>
+                        )}
                     </div>
                     <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-[1.15rem] sm:rounded-[1.5rem] p-3 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col min-w-0">
                         <span className="text-gray-500 text-[10px] sm:text-sm font-semibold mb-1 uppercase tracking-normal sm:tracking-wider truncate">Flashcards</span>
-                        <span className="text-xl sm:text-3xl font-black text-blue-600">{stats.flashcards}</span>
+                        {loading ? (
+                            <div className="h-7 sm:h-9 w-12 bg-blue-100/80 rounded-lg animate-pulse" />
+                        ) : (
+                            <span className="text-xl sm:text-3xl font-black text-blue-600">{stats.flashcards}</span>
+                        )}
                     </div>
                     <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-[1.15rem] sm:rounded-[1.5rem] p-3 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col min-w-0">
                         <span className="text-gray-500 text-[10px] sm:text-sm font-semibold mb-1 uppercase tracking-normal sm:tracking-wider truncate">Quizzes</span>
-                        <span className="text-xl sm:text-3xl font-black text-purple-600">{stats.quizzes}</span>
+                        {loading ? (
+                            <div className="h-7 sm:h-9 w-12 bg-purple-100/80 rounded-lg animate-pulse" />
+                        ) : (
+                            <span className="text-xl sm:text-3xl font-black text-purple-600">{stats.quizzes}</span>
+                        )}
                     </div>
                 </div>
 
@@ -99,44 +114,54 @@ const Dashboard = () => {
                             <Link to="/mynotes" className="text-xs sm:text-sm font-semibold text-indigo-600 hover:text-indigo-500 transition-colors">View All</Link>
                         </div>
                         <div className="flex flex-col gap-3">
-                            {stats.recentuploads.map((file) => (
-                                <div
-                                    key={file._id}
-                                    className="group flex items-center justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl hover:bg-white/80 transition-all border border-transparent hover:border-gray-100 cursor-pointer"
-                                >
-                                    <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-
-                                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-500 flex items-center justify-center shrink-0">
-                                            <svg
-                                                className="w-4 h-4 sm:w-5 sm:h-5"
-                                                fill="currentColor"
-                                                viewBox="0 0 20 20"
-                                            >
-                                                <path
-                                                    fillRule="evenodd"
-                                                    d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
-                                                    clipRule="evenodd"
-                                                />
-                                            </svg>
-                                        </div>
-
-                                        <div className="flex flex-col min-w-0 flex-1">
-                                            <span className="text-[14px] sm:text-[15px] font-bold text-gray-800 truncate">
-                                                {file.fileName}
-                                            </span>
-
-                                            <span className="text-[10px] sm:text-xs text-gray-500 font-medium">
-                                                PDF Document
-                                            </span>
-                                        </div>
-
-                                    </div>
-
-                                    <div className="text-[10px] sm:text-xs text-gray-400 font-medium shrink-0 ml-2 sm:ml-4">
-                                        {new Date(file.createdAt).toLocaleDateString()}
-                                    </div>
+                            {!loading && stats.recentuploads.length === 0 ? (
+                                <div className="text-center py-6 px-4 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200">
+                                    <p className="text-sm text-gray-500 font-medium">No documents uploaded yet.</p>
+                                    <Link to="/upload" className="inline-block mt-2 text-xs font-semibold text-[#6B82F6] hover:underline">
+                                        Upload your first study file →
+                                    </Link>
                                 </div>
-                            ))}
+                            ) : (
+                                stats.recentuploads.map((file) => (
+                                    <div
+                                        key={file._id}
+                                        onClick={() => navigate(`/study-options/${file._id}`, { state: { note: file } })}
+                                        className="group flex items-center justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl hover:bg-white transition-all border border-transparent hover:border-gray-200/70 cursor-pointer"
+                                    >
+                                        <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+
+                                            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-500 flex items-center justify-center shrink-0">
+                                                <svg
+                                                    className="w-4 h-4 sm:w-5 sm:h-5"
+                                                    fill="currentColor"
+                                                    viewBox="0 0 20 20"
+                                                >
+                                                    <path
+                                                        fillRule="evenodd"
+                                                        d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                                                        clipRule="evenodd"
+                                                    />
+                                                </svg>
+                                            </div>
+
+                                            <div className="flex flex-col min-w-0 flex-1">
+                                                <span className="text-[14px] sm:text-[15px] font-bold text-gray-800 group-hover:text-[#6B82F6] transition-colors truncate">
+                                                    {file.fileName}
+                                                </span>
+
+                                                <span className="text-[10px] sm:text-xs text-gray-500 font-medium">
+                                                    {file.fileName?.toLowerCase().endsWith('.docx') ? 'DOCX Document' : 'PDF Document'}
+                                                </span>
+                                            </div>
+
+                                        </div>
+
+                                        <div className="text-[10px] sm:text-xs text-gray-400 font-medium shrink-0 ml-2 sm:ml-4">
+                                            {new Date(file.createdAt).toLocaleDateString()}
+                                        </div>
+                                    </div>
+                                ))
+                            )}
                         </div>
                     </div>
 
@@ -144,27 +169,40 @@ const Dashboard = () => {
                     <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col">
                         <div className="flex items-center justify-between mb-5 sm:mb-6">
                             <h3 className="text-lg sm:text-xl font-bold text-gray-800">Recent Quizzes</h3>
-                            <Link to="/upload" className="text-xs sm:text-sm font-semibold text-purple-600 hover:text-purple-500 transition-colors">Take New</Link>
+                            <Link to="/quiz-results" className="text-xs sm:text-sm font-semibold text-purple-600 hover:text-purple-500 transition-colors">View Results</Link>
                         </div>
                         <div className="flex flex-col gap-3">
-                            {stats.recentQuizzes.map((quiz) => (
-                                <div key={quiz._id} className="group flex items-center justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl hover:bg-white/80 transition-all border border-transparent hover:border-gray-100 cursor-pointer">
-                                    <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center shrink-0">
-                                            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                                        </div>
-                                        <div className="flex flex-col min-w-0 flex-1">
-                                            <span className="text-[14px] sm:text-[15px] font-bold text-gray-800 truncate">{quiz.fileName}</span>
-                                            <span className="text-[10px] sm:text-xs text-gray-500 font-medium">
-                                                {new Date(quiz.createdAt).toLocaleDateString()}
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div className="px-2.5 sm:px-3 py-1 bg-purple-50 text-purple-600 font-bold text-xs sm:text-sm rounded-lg shrink-0 ml-2 sm:ml-4">
-                                        Quiz
-                                    </div>
+                            {!loading && stats.recentQuizzes.length === 0 ? (
+                                <div className="text-center py-6 px-4 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200">
+                                    <p className="text-sm text-gray-500 font-medium">No quizzes generated yet.</p>
+                                    <Link to="/mynotes" className="inline-block mt-2 text-xs font-semibold text-purple-600 hover:underline">
+                                        Open a note to take a quiz →
+                                    </Link>
                                 </div>
-                            ))}
+                            ) : (
+                                stats.recentQuizzes.map((quiz) => (
+                                    <div
+                                        key={quiz._id}
+                                        onClick={() => navigate(`/quiz/${quiz._id}`)}
+                                        className="group flex items-center justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl hover:bg-white transition-all border border-transparent hover:border-gray-200/70 cursor-pointer"
+                                    >
+                                        <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                                            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center shrink-0">
+                                                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                            </div>
+                                            <div className="flex flex-col min-w-0 flex-1">
+                                                <span className="text-[14px] sm:text-[15px] font-bold text-gray-800 group-hover:text-purple-600 transition-colors truncate">{quiz.fileName}</span>
+                                                <span className="text-[10px] sm:text-xs text-gray-500 font-medium">
+                                                    {new Date(quiz.createdAt).toLocaleDateString()}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div className="px-2.5 sm:px-3 py-1 bg-purple-50 text-purple-600 font-bold text-xs sm:text-sm rounded-lg shrink-0 ml-2 sm:ml-4">
+                                            Quiz
+                                        </div>
+                                    </div>
+                                ))
+                            )}
                         </div>
                     </div>
 

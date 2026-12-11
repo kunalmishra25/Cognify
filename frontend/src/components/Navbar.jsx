@@ -9,6 +9,12 @@ const Navbar = () => {
     const { user } = useAuth();
 
     const isLoggedIn = !!user;
+    const isLinkActive = (link) => {
+        const isNoteSubPage = /^\/(?:study-options|summary)\/[^/]+\/?$/.test(location.pathname);
+        return (link.name === 'My Notes' && isNoteSubPage)
+            || location.pathname === link.path
+            || (link.path === '/StudyChat' && location.pathname.startsWith('/study-chat'));
+    };
     const userName = user?.fullname || 'Guest';
     const userEmail = user?.email || '';
     const userInitials = user?.fullname
@@ -48,7 +54,7 @@ const Navbar = () => {
                         <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Menu</span>
                     </div>
                     {visibleLinks.map((link) => {
-                        const isActive = location.pathname === link.path || (link.path === '/StudyChat' && location.pathname.startsWith('/study-chat'));
+                        const isActive = isLinkActive(link);
                         return (
                             <Link
                                 key={link.name}
@@ -108,7 +114,7 @@ const Navbar = () => {
             {/* Mobile Bottom Navigation */}
             <nav className="fixed bottom-0 left-0 right-0 h-[72px] bg-white/85 backdrop-blur-md border-t border-gray-100 grid grid-cols-5 items-center px-1.5 z-50 md:hidden shadow-[0_-4px_24px_rgba(0,0,0,0.04)] pb-safe">
                 {mobileBottomLinks.map((link) => {
-                    const isActive = location.pathname === link.path || (link.path === '/StudyChat' && location.pathname.startsWith('/study-chat'));
+                    const isActive = isLinkActive(link);
                     return (
                         <Link
                             key={link.name}
@@ -155,7 +161,7 @@ const Navbar = () => {
 
                         <div className="flex-1 overflow-y-auto py-6 px-4 flex flex-col gap-2">
                             {visibleLinks.map((link) => {
-                                const isActive = location.pathname === link.path || (link.path === '/StudyChat' && location.pathname.startsWith('/study-chat'));
+                                const isActive = isLinkActive(link);
                                 return (
                                     <Link
                                         key={link.name}

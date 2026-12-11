@@ -60,6 +60,8 @@ const StudyChat = () => {
     const [loading, setLoading] = useState(false);
     const [historyLoading, setHistoryLoading] = useState(true);
     const [error, setError] = useState("");
+    const [showClearChatModal, setShowClearChatModal] = useState(false);
+    const [isClearingChat, setIsClearingChat] = useState(false);
 
     const chatEndRef = useRef(null);
     const textareaRef = useRef(null);
@@ -154,11 +156,7 @@ const StudyChat = () => {
 
     // Clear current conversation
     const handleClearChat = async () => {
-        const confirmClear = window.confirm(
-            "Are you sure you want to clear this conversation?"
-        );
-
-        if (!confirmClear) return;
+        setIsClearingChat(true);
 
         try {
             await axios.delete(
@@ -170,9 +168,13 @@ const StudyChat = () => {
             setChatId(null);
             setQuestion("");
             setError("");
+            setShowClearChatModal(false);
         } catch (error) {
             console.log("Clear chat error:", error);
+            setShowClearChatModal(false);
             setError("Unable to clear chat. Please try again.");
+        } finally {
+            setIsClearingChat(false);
         }
     };
 
@@ -218,11 +220,12 @@ const StudyChat = () => {
 
                     <button
                         type="button"
-                        onClick={handleClearChat}
+                        onClick={() => setShowClearChatModal(true)}
                         disabled={
                             messages.length === 0 ||
                             loading ||
-                            historyLoading
+                            historyLoading ||
+                            isClearingChat
                         }
                         className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-gray-500 hover:text-red-600 bg-white hover:bg-red-50 border border-gray-200/90 hover:border-red-200 rounded-xl shadow-xs disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0"
                     >
@@ -484,6 +487,62 @@ const StudyChat = () => {
                     </p>
                 </form>
             </div>
+
+            {/* Clear conversation confirmation modal */}
+            {showClearChatModal && (
+                <div
+                    className="fixed inset-0 z-[200] flex items-center justify-center bg-gray-900/40 backdrop-blur-sm p-4"
+                    onClick={() => !isClearingChat && setShowClearChatModal(false)}
+                >
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="clear-chat-title"
+                        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-gray-200/75 bg-white/95 p-6 text-center shadow-2xl backdrop-blur-xl sm:p-8"
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-red-100 bg-red-50 text-red-500 shadow-sm">
+                            <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </div>
+
+                        <h2 id="clear-chat-title" className="mb-2 text-xl font-bold text-gray-800">
+                            Clear conversation?
+                        </h2>
+                        <p className="mb-6 text-[14px] leading-relaxed text-gray-500">
+                            This will permanently remove the messages in this conversation.
+                        </p>
+
+                        <div className="flex w-full items-center gap-3">
+                            <button
+                                type="button"
+                                onClick={() => setShowClearChatModal(false)}
+                                disabled={isClearingChat}
+                                className="flex-1 rounded-xl bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-600 transition-all hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                onClick={handleClearChat}
+                                disabled={isClearingChat}
+                                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-red-500/25 transition-all hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                {isClearingChat ? (
+                                    <>
+                                        <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                                        </svg>
+                                        Clearing...
+                                    </>
+                                ) : "Clear Chat"}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
         </div>
     );

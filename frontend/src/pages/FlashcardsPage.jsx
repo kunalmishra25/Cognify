@@ -137,7 +137,7 @@ const FlashcardsPage = () => {
                         {/* Summary Header */}
                         <div className="text-center mb-8">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/60 text-amber-700 text-[12px] font-bold uppercase tracking-wider mb-3">
-                                <span>🃏</span> Deck Complete
+                                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg> Deck Complete
                             </div>
                             <h1 className="text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
                                 {flashcards.fileName || "Study Deck"}
@@ -146,8 +146,10 @@ const FlashcardsPage = () => {
 
                         {/* Summary Card */}
                         <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 p-8 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center relative overflow-hidden">
-                            <div className="w-20 h-20 bg-gradient-to-br from-amber-50 to-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-white text-4xl shadow-inner">
-                                👏
+                            <div className="w-20 h-20 bg-gradient-to-br from-amber-50 to-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-white shadow-inner">
+                                <svg className="w-10 h-10 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 3c-2.756 0-5.31.93-7.337 2.492A11.952 11.952 0 003 12c0 2.756.93 5.31 2.492 7.337A11.952 11.952 0 0012 21c2.756 0 5.31-.93 7.337-2.492A11.952 11.952 0 0021 12c0-2.756-.93-5.31-2.492-7.337z" />
+                                </svg>
                             </div>
                             
                             <h3 className="text-2xl font-extrabold text-gray-800 mb-2">Great job reviewing!</h3>
@@ -199,7 +201,7 @@ const FlashcardsPage = () => {
                 {/* Header Section */}
                 <div className="text-center w-full max-w-2xl mb-6">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/60 text-amber-700 text-[12px] font-bold uppercase tracking-wider mb-3">
-                        <span>🃏</span> Flashcard Study Deck
+                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg> Flashcard Study Deck
                     </div>
                     <h1 className="text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight line-clamp-1 pb-1">
                         {flashcards.fileName || "Study Deck"}

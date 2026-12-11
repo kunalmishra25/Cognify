@@ -14,6 +14,7 @@ const Quiz = () => {
     const [quizCompleted, setQuizCompleted] = useState(false);
     const [answers, setAnswers] = useState([]);
     const [isSaving, setIsSaving] = useState(false);
+    const [saveError, setSaveError] = useState("");
 
     useEffect(() => {
         const getQuiz = async () => {
@@ -61,7 +62,11 @@ const Quiz = () => {
                     </button>
                     <div className="flex-1 flex items-center justify-center pb-20">
                         <div className="text-center bg-white/75 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] border border-gray-200/70 w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-                            <div className="w-20 h-20 bg-gradient-to-br from-purple-50 to-fuchsia-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-white text-4xl">❓</div>
+                            <div className="w-20 h-20 bg-gradient-to-br from-purple-50 to-fuchsia-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-white">
+                                <svg className="w-10 h-10 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                                </svg>
+                            </div>
                             <h3 className="text-xl sm:text-2xl font-bold text-gray-800 mb-3 tracking-tight">Quiz Not Found</h3>
                             <p className="text-gray-500 mb-8 text-[14px] sm:text-[16px] leading-relaxed">We couldn't load this quiz. Please go back and try again.</p>
                             <button onClick={() => navigate('/mynotes')} className="bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white px-8 py-3.5 rounded-2xl font-semibold transition-all duration-300 shadow-[0_8px_20px_rgba(168,85,247,0.3)]">Back to My Notes</button>
@@ -111,7 +116,7 @@ const Quiz = () => {
                         {/* Header */}
                         <div className="text-center mb-8">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 border border-purple-200/60 text-purple-700 text-[12px] font-bold uppercase tracking-wider mb-3">
-                                <span>❓</span> Quiz Complete
+                                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg> Quiz Complete
                             </div>
                             <h1 className="text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
                                 {quiz.fileName || "Quiz"}
@@ -191,6 +196,7 @@ const Quiz = () => {
             setCurrentQuestion(prev => prev + 1);
             setSelectedAnswer(null);
         } else {
+            setSaveError("");
             try {
                 setIsSaving(true);
                 const response = await axios.post(
@@ -205,10 +211,12 @@ const Quiz = () => {
                     setAnswers(updatedAnswers);
                     setScore(updatedScore);
                     setQuizCompleted(true);
+                } else {
+                    setSaveError("Failed to save quiz result. Please try again.");
                 }
             } catch (error) {
                 console.error("Error saving quiz result:", error);
-                alert(
+                setSaveError(
                     error.response?.data?.message ||
                     "Failed to save quiz result. Please try again."
                 );
@@ -239,7 +247,7 @@ const Quiz = () => {
                 {/* Header */}
                 <div className="text-center w-full max-w-2xl mb-6">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 border border-purple-200/60 text-purple-700 text-[12px] font-bold uppercase tracking-wider mb-3">
-                        <span>❓</span> Quiz
+                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg> Quiz
                     </div>
                     <h1 className="text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight line-clamp-1 pb-1">
                         {quiz.fileName || "Quiz"}
@@ -307,6 +315,19 @@ const Quiz = () => {
                             })}
                         </div>
                     </div>
+
+                    {/* Save error feedback */}
+                    {saveError && (
+                        <div
+                            role="alert"
+                            className="mb-4 flex items-start gap-2 rounded-xl border border-red-200/80 bg-red-50/90 px-3.5 py-2.5 text-sm font-semibold text-red-600 shadow-xs"
+                        >
+                            <svg className="mt-0.5 h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>{saveError}</span>
+                        </div>
+                    )}
 
                     {/* Next / Finish Button */}
 

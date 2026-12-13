@@ -17,6 +17,7 @@ import Profile from './pages/Profile'
 import ProtectedRoute from './components/ProtectedRoutes'
 import QuizResults from './pages/QuizResults'
 import StudyChat from './pages/StudyChat'
+import AIAssistant from './pages/AIAssistant'
 
 const App = () => {
     const location = useLocation();
@@ -48,6 +49,7 @@ const App = () => {
                         <Route path="/summary/:id" element={<ViewSummary />} />
                         <Route path="/study-options/:id" element={<StudyOptions />} />
                         <Route path="/study-chat/:id" element={<StudyChat />} />
+                        <Route path="/ai-assistant" element={<AIAssistant />} />
 
                     </Route>
                 </Routes>

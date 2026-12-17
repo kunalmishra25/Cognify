@@ -196,12 +196,7 @@ const MyNotes = () => {
 
                                 <div
                                     key={note._id}
-                                    onClick={() =>
-                                        navigate(`/study-options/${note._id}`, {
-                                            state: { note }
-                                        })
-                                    }
-                                    className="group flex flex-col justify-between p-6 rounded-2xl bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-[#6B82F6]/30 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_40px_rgba(107,130,246,0.07)] transition-all duration-300 cursor-pointer relative"
+                                    className="group flex flex-col justify-between p-6 rounded-2xl bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-[#6B82F6]/30 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_40px_rgba(107,130,246,0.07)] transition-all duration-300 relative"
                                 >
 
                                     <div>
@@ -299,14 +294,13 @@ const MyNotes = () => {
                                         </span>
 
                                         <button
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-
+                                            type="button"
+                                            onClick={() => {
                                                 navigate(`/study-options/${note._id}`, {
                                                     state: { note }
                                                 });
                                             }}
-                                            className="flex items-center gap-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-[12px] font-semibold px-3.5 py-1.5 rounded-xl shadow-[0_4px_12px_rgba(99,102,241,0.25)] hover:shadow-[0_4px_16px_rgba(99,102,241,0.4)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] transition-all duration-200"
+                                            className="flex items-center gap-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-[12px] font-semibold px-3.5 py-1.5 rounded-xl shadow-[0_4px_12px_rgba(99,102,241,0.25)] hover:shadow-[0_4px_16px_rgba(99,102,241,0.4)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] transition-all duration-200 cursor-pointer"
                                         >
                                             Study Now
 

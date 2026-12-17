@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import axios from "axios";
@@ -59,6 +59,7 @@ const StudyChat = () => {
     const [chatId, setChatId] = useState(null);
     const [loading, setLoading] = useState(false);
     const [historyLoading, setHistoryLoading] = useState(true);
+    const [historyError, setHistoryError] = useState("");
     const [error, setError] = useState("");
     const [showClearChatModal, setShowClearChatModal] = useState(false);
     const [isClearingChat, setIsClearingChat] = useState(false);
@@ -67,29 +68,30 @@ const StudyChat = () => {
     const textareaRef = useRef(null);
 
     // Load previous conversation
-    useEffect(() => {
-        const fetchChatHistory = async () => {
-            setHistoryLoading(true);
-            setError("");
+    const fetchChatHistory = useCallback(async () => {
+        setHistoryLoading(true);
+        setHistoryError("");
+        setError("");
 
-            try {
-                const response = await axios.get(
-                    `${API_BASE_URL}/chat/history/${id}`,
-                    { withCredentials: true }
-                );
+        try {
+            const response = await axios.get(
+                `${API_BASE_URL}/chat/history/${id}`,
+                { withCredentials: true }
+            );
 
-                setChatId(response.data.chatId);
-                setMessages(response.data.data || []);
-            } catch (error) {
-                console.log("Chat history error:", error);
-                setError("Unable to load previous conversation.");
-            } finally {
-                setHistoryLoading(false);
-            }
-        };
-
-        fetchChatHistory();
+            setChatId(response.data.chatId);
+            setMessages(response.data.data || []);
+        } catch (err) {
+            console.log("Chat history error:", err);
+            setHistoryError("Unable to load previous conversation.");
+        } finally {
+            setHistoryLoading(false);
+        }
     }, [id]);
+
+    useEffect(() => {
+        fetchChatHistory();
+    }, [fetchChatHistory]);
 
     // Auto-scroll to latest message
     useEffect(() => {
@@ -131,10 +133,10 @@ const StudyChat = () => {
             setChatId(response.data.chatId);
             setMessages(response.data.data);
             setQuestion("");
-        } catch (error) {
-            console.log("Chat error:", error);
+        } catch (err) {
+            console.log("Chat error:", err);
             setError(
-                error.response?.data?.message ||
+                err.response?.data?.message ||
                 "Unable to get response. Please try again."
             );
         } finally {
@@ -169,8 +171,8 @@ const StudyChat = () => {
             setQuestion("");
             setError("");
             setShowClearChatModal(false);
-        } catch (error) {
-            console.log("Clear chat error:", error);
+        } catch (err) {
+            console.log("Clear chat error:", err);
             setShowClearChatModal(false);
             setError("Unable to clear chat. Please try again.");
         } finally {
@@ -179,40 +181,44 @@ const StudyChat = () => {
     };
 
     return (
-        <div className="h-[calc(100dvh-136px)] md:h-dvh w-full bg-transparent flex flex-col overflow-hidden">
+        <div className="h-[calc(100dvh-136px)] md:h-dvh w-full min-w-0 bg-transparent flex flex-col overflow-hidden">
 
             {/* Header */}
-            <header className="shrink-0 bg-white/75 backdrop-blur-xl border-b border-gray-200/70 px-4 sm:px-6 py-3.5 z-30 shadow-[0_4px_20px_rgb(0,0,0,0.03)]">
-                <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
+            <header className="shrink-0 bg-white/80 backdrop-blur-xl border-b border-gray-200/70 px-4 sm:px-6 py-3.5 z-30 shadow-[0_4px_20px_rgb(0,0,0,0.03)]">
+                <div className="max-w-4xl mx-auto flex items-center justify-between gap-3 min-w-0">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                         <button
                             type="button"
                             onClick={() => navigate(`/study-options/${id}`)}
-                            className="w-9 h-9 rounded-xl bg-white border border-gray-200/90 text-gray-500 hover:text-[#6B82F6] hover:border-[#6B82F6]/35 hover:bg-[#6B82F6]/[0.05] shadow-xs flex items-center justify-center shrink-0 transition-all cursor-pointer group"
+                            className="w-9 h-9 rounded-xl bg-white border border-gray-200/90 text-gray-500 hover:text-[#6B82F6] hover:border-[#6B82F6]/35 hover:bg-[#6B82F6]/[0.05] shadow-xs flex items-center justify-center shrink-0 transition-all cursor-pointer"
                             title="Back to Study Hub"
+                            aria-label="Back to Study Hub"
                         >
-                            <svg className="w-4 h-4 transition-transform " fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
                             </svg>
                         </button>
 
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6B82F6] to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20 ring-1 ring-white/40">
-                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#6B82F6] to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20 ring-1 ring-white/40">
+                            <svg className="w-4.5 h-4.5 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3zM19 14l1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14z" />
                             </svg>
                         </div>
 
-                        <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-base sm:text-lg font-extrabold text-gray-800 tracking-tight truncate">
+                        <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2 min-w-0">
+                                <h1 className="text-sm sm:text-lg font-extrabold text-gray-800 tracking-tight truncate">
                                     AI Study Assistant
                                 </h1>
-                                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50/90 border border-indigo-100 text-[#6B82F6] text-[10px] font-bold uppercase tracking-wider">
+                                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50/90 border border-indigo-100 text-[#6B82F6] text-[10px] font-bold uppercase tracking-wider shrink-0">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                     Cognify AI
                                 </span>
                             </div>
-                            <p className="text-xs text-gray-500 font-medium truncate">
+                            <p
+                                title={note?.fileName || "Ask questions about your study material"}
+                                className="text-xs text-gray-500 font-medium truncate"
+                            >
                                 {note?.fileName ? note.fileName : "Ask questions about your study material"}
                             </p>
                         </div>
@@ -227,6 +233,8 @@ const StudyChat = () => {
                             historyLoading ||
                             isClearingChat
                         }
+                        title="Clear Chat"
+                        aria-label="Clear Chat"
                         className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-gray-500 hover:text-red-600 bg-white hover:bg-red-50 border border-gray-200/90 hover:border-red-200 rounded-xl shadow-xs disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0"
                     >
                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -238,8 +246,8 @@ const StudyChat = () => {
             </header>
 
             {/* Chat area */}
-            <div className="flex-1 min-h-0 overflow-y-auto w-full">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden w-full">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 min-w-0">
 
                     {/* History loading */}
                     {historyLoading && (
@@ -254,8 +262,34 @@ const StudyChat = () => {
                         </div>
                     )}
 
+                    {/* History load error */}
+                    {!historyLoading && historyError && messages.length === 0 && (
+                        <div className="flex justify-center py-12">
+                            <div className="text-center bg-white/80 backdrop-blur-xl p-7 sm:p-10 rounded-3xl border border-red-200/70 max-w-md w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+                                <div className="w-12 h-12 bg-red-50 border border-red-100 rounded-2xl flex items-center justify-center mx-auto mb-4 text-red-500">
+                                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                    </svg>
+                                </div>
+                                <h2 className="text-lg font-bold text-gray-800 mb-1.5">
+                                    Could not load chat history
+                                </h2>
+                                <p className="text-sm text-gray-500 mb-5">
+                                    {historyError}
+                                </p>
+                                <button
+                                    type="button"
+                                    onClick={fetchChatHistory}
+                                    className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6B82F6] to-indigo-600 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 hover:from-blue-500 hover:to-indigo-500 transition-all cursor-pointer"
+                                >
+                                    Try Again
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
                     {/* Empty state */}
-                    {!historyLoading && messages.length === 0 && (
+                    {!historyLoading && !historyError && messages.length === 0 && (
                         <div className="flex flex-col items-center justify-center text-center py-4 sm:py-12">
                             <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100/70 border border-indigo-200/60 shadow-sm flex items-center justify-center mb-4 sm:mb-5 text-[#6B82F6]">
                                 <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -278,13 +312,13 @@ const StudyChat = () => {
                                         key={item.title}
                                         type="button"
                                         onClick={() => handleSelectPrompt(item.prompt)}
-                                        className="group text-left p-3.5 sm:p-4 bg-white/75 backdrop-blur-xl border border-gray-200/75 hover:bg-white hover:border-[#6B82F6]/35 rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(107,130,246,0.12)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer flex items-center gap-3 sm:gap-3.5"
+                                        className="group min-w-0 text-left p-3.5 sm:p-4 bg-white/75 backdrop-blur-xl border border-gray-200/75 hover:bg-white hover:border-[#6B82F6]/35 rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(107,130,246,0.12)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer flex items-center gap-3 sm:gap-3.5"
                                     >
                                         <div className="w-10 h-10 rounded-xl bg-indigo-50/90 border border-indigo-100 text-[#6B82F6] group-hover:bg-gradient-to-br group-hover:from-[#6B82F6] group-hover:to-indigo-600 group-hover:text-white group-hover:border-transparent flex items-center justify-center shrink-0 transition-all duration-200">
                                             {item.icon}
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <p className="font-bold text-sm text-gray-800 group-hover:text-[#6B82F6] transition-colors">
+                                            <p className="font-bold text-sm text-gray-800 group-hover:text-[#6B82F6] transition-colors truncate">
                                                 {item.title}
                                             </p>
                                             <p className="text-xs text-gray-500 mt-0.5 truncate">
@@ -302,24 +336,24 @@ const StudyChat = () => {
 
                     {/* Chat messages */}
                     {!historyLoading && messages.length > 0 && (
-                        <div className="space-y-5">
+                        <div className="space-y-5 min-w-0">
                             {messages.map((msg, index) => (
                                 <div
                                     key={index}
-                                    className={`flex ${msg.role === "user"
+                                    className={`flex min-w-0 ${msg.role === "user"
                                         ? "justify-end"
                                         : "justify-start"
                                         }`}
                                 >
                                     <div
-                                        className={`max-w-[92%] sm:max-w-[80%] ${msg.role === "user"
+                                        className={`min-w-0 max-w-[92%] sm:max-w-[82%] ${msg.role === "user"
                                             ? "bg-gradient-to-br from-[#6B82F6] to-indigo-600 text-white px-4 py-3 sm:px-4.5 sm:py-3.5 rounded-2xl rounded-tr-sm shadow-[0_6px_20px_rgba(99,102,241,0.22)] ring-1 ring-white/20"
-                                            : "bg-white/80 backdrop-blur-xl border border-gray-200/75 text-gray-700 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl rounded-tl-sm shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+                                            : "bg-white/85 backdrop-blur-xl border border-gray-200/75 text-gray-700 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl rounded-tl-sm shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
                                             }`}
                                     >
                                         {msg.role === "assistant" ? (
                                             <div className="flex items-center gap-2 pb-2.5 mb-3 border-b border-gray-100">
-                                                <span className="w-5.5 h-5.5 rounded-lg bg-gradient-to-br from-[#6B82F6] to-indigo-600 text-white flex items-center justify-center shadow-xs">
+                                                <span className="w-5.5 h-5.5 rounded-lg bg-gradient-to-br from-[#6B82F6] to-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
                                                     <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
                                                     </svg>
@@ -335,17 +369,17 @@ const StudyChat = () => {
                                         )}
 
                                         {msg.role === "assistant" ? (
-                                            <div className="text-sm leading-7 break-words">
+                                            <div className="min-w-0 w-full text-sm leading-7 break-words [overflow-wrap:anywhere] [&_pre_code]:bg-transparent [&_pre_code]:text-gray-100 [&_pre_code]:p-0 [&_pre_code]:rounded-none [&_pre_code]:text-[13px] [&_pre_code]:break-normal [&_pre_code]:[overflow-wrap:normal]">
                                                 <ReactMarkdown
                                                     remarkPlugins={[remarkGfm]}
                                                     components={{
                                                         h1: ({ children }) => (
-                                                            <h1 className="text-xl font-bold text-gray-800 mt-4 mb-2 first:mt-0">
+                                                            <h1 className="text-lg sm:text-xl font-bold text-gray-800 mt-4 mb-2 first:mt-0">
                                                                 {children}
                                                             </h1>
                                                         ),
                                                         h2: ({ children }) => (
-                                                            <h2 className="text-lg font-bold text-gray-800 mt-4 mb-2 first:mt-0">
+                                                            <h2 className="text-base sm:text-lg font-bold text-gray-800 mt-4 mb-2 first:mt-0">
                                                                 {children}
                                                             </h2>
                                                         ),
@@ -375,13 +409,23 @@ const StudyChat = () => {
                                                                 {children}
                                                             </strong>
                                                         ),
+                                                        a: ({ href, children }) => (
+                                                            <a
+                                                                href={href}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="text-[#6B82F6] underline decoration-[#6B82F6]/40 hover:decoration-[#6B82F6] break-all"
+                                                            >
+                                                                {children}
+                                                            </a>
+                                                        ),
                                                         code: ({ children }) => (
-                                                            <code className="bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded-md text-[13px] font-mono">
+                                                            <code className="bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded-md text-[13px] font-mono break-words [overflow-wrap:anywhere]">
                                                                 {children}
                                                             </code>
                                                         ),
                                                         pre: ({ children }) => (
-                                                            <pre className="bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto my-3 text-[13px]">
+                                                            <pre className="max-w-full bg-gray-900 text-gray-100 p-3.5 sm:p-4 rounded-xl overflow-x-auto my-3 text-[13px] leading-relaxed">
                                                                 {children}
                                                             </pre>
                                                         ),
@@ -391,19 +435,19 @@ const StudyChat = () => {
                                                             </blockquote>
                                                         ),
                                                         table: ({ children }) => (
-                                                            <div className="overflow-x-auto my-3 rounded-xl border border-gray-200">
-                                                                <table className="border-collapse w-full text-sm">
+                                                            <div className="w-full max-w-full overflow-x-auto my-3 rounded-xl border border-gray-200 bg-white">
+                                                                <table className="border-collapse w-max min-w-full text-xs sm:text-sm">
                                                                     {children}
                                                                 </table>
                                                             </div>
                                                         ),
                                                         th: ({ children }) => (
-                                                            <th className="border-b border-gray-200 p-2.5 bg-gray-50 text-left font-semibold text-gray-700">
+                                                            <th className="border-b border-gray-200 px-3 py-2.5 bg-gray-50 text-left font-semibold text-gray-700 whitespace-nowrap">
                                                                 {children}
                                                             </th>
                                                         ),
                                                         td: ({ children }) => (
-                                                            <td className="border-t border-gray-100 p-2.5 text-gray-600">
+                                                            <td className="border-t border-gray-100 px-3 py-2.5 text-gray-600 align-top">
                                                                 {children}
                                                             </td>
                                                         )
@@ -413,7 +457,7 @@ const StudyChat = () => {
                                                 </ReactMarkdown>
                                             </div>
                                         ) : (
-                                            <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
+                                            <p className="text-sm leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
                                                 {msg.content}
                                             </p>
                                         )}
@@ -426,7 +470,7 @@ const StudyChat = () => {
                     {/* AI loading */}
                     {loading && (
                         <div className="flex justify-start mt-5">
-                            <div className="bg-white/80 backdrop-blur-xl border border-gray-200/75 rounded-2xl rounded-tl-sm px-5 py-3.5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center gap-3">
+                            <div className="bg-white/85 backdrop-blur-xl border border-gray-200/75 rounded-2xl rounded-tl-sm px-5 py-3.5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center gap-3">
                                 <div className="flex items-center gap-1">
                                     <span className="w-2 h-2 rounded-full bg-[#6B82F6] animate-bounce [animation-delay:-0.3s]"></span>
                                     <span className="w-2 h-2 rounded-full bg-[#6B82F6] animate-bounce [animation-delay:-0.15s]"></span>
@@ -442,8 +486,18 @@ const StudyChat = () => {
                     {/* Error message */}
                     {error && (
                         <div className="mt-5 flex justify-center">
-                            <div className="bg-red-50/90 border border-red-200/70 text-red-600 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-xs">
-                                {error}
+                            <div className="inline-flex items-center gap-2.5 bg-red-50/95 border border-red-200/80 text-red-600 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-xs max-w-full">
+                                <span className="break-words">{error}</span>
+                                <button
+                                    type="button"
+                                    onClick={() => setError("")}
+                                    aria-label="Dismiss error"
+                                    className="p-0.5 rounded-md text-red-400 hover:text-red-600 hover:bg-red-100/70 transition-colors cursor-pointer shrink-0"
+                                >
+                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
                             </div>
                         </div>
                     )}
@@ -453,12 +507,12 @@ const StudyChat = () => {
             </div>
 
             {/* Message input */}
-            <div className="shrink-0 bg-white/75 backdrop-blur-xl border-t border-gray-200/70 px-4 sm:px-6 py-3 sm:py-4">
+            <div className="shrink-0 bg-white/80 backdrop-blur-xl border-t border-gray-200/70 px-3 sm:px-6 py-3 sm:py-4">
                 <form
                     onSubmit={handleSubmit}
                     className="max-w-4xl mx-auto"
                 >
-                    <div className="flex items-end gap-2.5 bg-white border border-gray-200/90 hover:border-indigo-200 focus-within:border-[#6B82F6] focus-within:ring-4 focus-within:ring-[#6B82F6]/10 rounded-2xl p-2 pl-4 shadow-[0_8px_30px_rgb(0,0,0,0.05)] transition-all">
+                    <div className="flex items-end gap-2 sm:gap-2.5 bg-white border border-gray-200/90 hover:border-indigo-200 focus-within:border-[#6B82F6] focus-within:ring-4 focus-within:ring-[#6B82F6]/10 rounded-2xl p-2 pl-3.5 sm:pl-4 shadow-[0_8px_30px_rgb(0,0,0,0.05)] transition-all">
                         <textarea
                             ref={textareaRef}
                             value={question}
@@ -467,13 +521,13 @@ const StudyChat = () => {
                             placeholder="Ask a question about your study material..."
                             rows={1}
                             disabled={historyLoading || loading}
-                            className="flex-1 resize-none bg-transparent outline-none text-sm sm:text-[15px] text-gray-700 placeholder-gray-400 py-2 max-h-32 leading-relaxed"
+                            className="flex-1 min-w-0 resize-none bg-transparent outline-none text-sm sm:text-[15px] text-gray-700 placeholder-gray-400 py-2 max-h-32 leading-relaxed"
                         />
 
                         <button
                             type="submit"
                             disabled={!question.trim() || loading || historyLoading}
-                            className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#6B82F6] to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold shadow-md shadow-indigo-500/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0 active:scale-[0.98]"
+                            className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#6B82F6] to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-3.5 sm:px-5 py-2.5 rounded-xl text-sm font-semibold shadow-md shadow-indigo-500/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0 active:scale-[0.98]"
                         >
                             <span>Send</span>
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -519,7 +573,7 @@ const StudyChat = () => {
                                 type="button"
                                 onClick={() => setShowClearChatModal(false)}
                                 disabled={isClearingChat}
-                                className="flex-1 rounded-xl bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-600 transition-all hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex-1 rounded-xl bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-600 transition-all hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                             >
                                 Cancel
                             </button>
@@ -527,7 +581,7 @@ const StudyChat = () => {
                                 type="button"
                                 onClick={handleClearChat}
                                 disabled={isClearingChat}
-                                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-red-500/25 transition-all hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-red-500/25 transition-all hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                             >
                                 {isClearingChat ? (
                                     <>

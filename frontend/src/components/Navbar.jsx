@@ -151,20 +151,21 @@ const Navbar = () => {
                     ></div>
 
                     {/* Menu Content */}
-                    <div className="absolute right-0 top-0 bottom-0 w-[280px] bg-white shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
-                        <div className="flex items-center justify-between h-20 px-6 border-b border-gray-50">
-                            <Logo className="h-8 w-auto" />
+                    <div className="absolute right-0 top-0 bottom-0 w-[min(270px,85vw)] bg-white shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
+                        <div className="flex items-center justify-between h-16 px-5 border-b border-gray-100 shrink-0">
+                            <Logo className="h-7 w-auto" />
                             <button
                                 onClick={() => setIsMobileMenuOpen(false)}
+                                aria-label="Close menu"
                                 className="p-2 rounded-xl text-gray-400 hover:text-[#6B82F6] hover:bg-[#6B82F6]/10 transition-all duration-200 cursor-pointer"
                             >
-                                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                                 </svg>
                             </button>
                         </div>
 
-                        <div className="flex-1 overflow-y-auto py-6 px-4 flex flex-col gap-2">
+                        <div className="flex-1 overflow-y-auto py-4 px-3 flex flex-col gap-1.5">
                             {visibleLinks.map((link) => {
                                 const isActive = isLinkActive(link);
                                 return (
@@ -172,14 +173,14 @@ const Navbar = () => {
                                         key={link.name}
                                         to={link.path}
                                         onClick={() => setIsMobileMenuOpen(false)}
-                                        className={`group flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold border transition-all duration-200 ${isActive
+                                        className={`group flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold border transition-all duration-200 ${isActive
                                             ? 'bg-gradient-to-r from-[#6B82F6] to-indigo-600 text-white border-transparent shadow-md shadow-[#6B82F6]/25'
-                                            : 'text-gray-500 border-transparent hover:bg-[#6B82F6]/[0.07] hover:border-[#6B82F6]/15 hover:text-[#6B82F6] hover:translate-x-1'}`}
+                                            : 'text-gray-500 border-transparent hover:bg-[#6B82F6]/[0.07] hover:border-[#6B82F6]/15 hover:text-[#6B82F6]'}`}
                                     >
-                                        <span className={`transition-transform duration-200 ${isActive ? 'text-white' : 'text-gray-400 group-hover:text-[#6B82F6] group-hover:scale-110'}`}>
+                                        <span className={`transition-transform duration-200 ${isActive ? 'text-white' : 'text-gray-400 group-hover:text-[#6B82F6]'}`}>
                                             {link.icon}
                                         </span>
-                                        <span className="flex-1 text-left">{link.name}</span>
+                                        <span className="flex-1 text-left truncate">{link.name}</span>
                                         {!isActive && (
                                             <svg className="w-4 h-4 text-[#6B82F6] opacity-0 -translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
@@ -190,14 +191,14 @@ const Navbar = () => {
                             })}
                         </div>
 
-                        <div className="p-6 border-t border-gray-50">
-                            <div className="flex items-center gap-3 p-3 rounded-2xl bg-gray-50">
-                                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#6B82F6] font-bold border border-gray-100">
+                        <div className="p-4 border-t border-gray-100 shrink-0">
+                            <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-gray-50">
+                                <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#6B82F6] font-bold border border-gray-100 shrink-0 text-sm">
                                     {userInitials}
                                 </div>
-                                <div className="flex flex-col text-left overflow-hidden">
-                                    <span className="text-sm font-bold text-gray-800 truncate max-w-[120px]">{userName}</span>
-                                    <span className="text-[10px] text-gray-500 truncate max-w-[120px]">{userEmail || 'Free Plan'}</span>
+                                <div className="flex flex-col text-left min-w-0 flex-1">
+                                    <span className="text-sm font-bold text-gray-800 truncate">{userName}</span>
+                                    <span className="text-[11px] text-gray-500 truncate">{userEmail || 'Free Plan'}</span>
                                 </div>
                             </div>
                         </div>

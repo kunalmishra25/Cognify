@@ -184,13 +184,13 @@ const StudyChat = () => {
         <div className="h-[calc(100dvh-136px)] md:h-dvh w-full min-w-0 bg-transparent flex flex-col overflow-hidden">
 
             {/* Header */}
-            <header className="shrink-0 bg-white/80 backdrop-blur-xl border-b border-gray-200/70 px-4 sm:px-6 py-3.5 z-30 shadow-[0_4px_20px_rgb(0,0,0,0.03)]">
-                <div className="max-w-4xl mx-auto flex items-center justify-between gap-3 min-w-0">
-                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+            <header className="shrink-0 bg-white/80 backdrop-blur-xl border-b border-gray-200/70 px-3 sm:px-6 py-2.5 sm:py-3.5 z-30 shadow-[0_4px_20px_rgb(0,0,0,0.03)]">
+                <div className="max-w-4xl mx-auto flex items-center justify-between gap-2 sm:gap-3 min-w-0">
+                    <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                         <button
                             type="button"
                             onClick={() => navigate(`/study-options/${id}`)}
-                            className="w-9 h-9 rounded-xl bg-white border border-gray-200/90 text-gray-500 hover:text-[#6B82F6] hover:border-[#6B82F6]/35 hover:bg-[#6B82F6]/[0.05] shadow-xs flex items-center justify-center shrink-0 transition-all cursor-pointer"
+                            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white border border-gray-200/90 text-gray-500 hover:text-[#6B82F6] hover:border-[#6B82F6]/35 hover:bg-[#6B82F6]/[0.05] shadow-xs flex items-center justify-center shrink-0 transition-all cursor-pointer"
                             title="Back to Study Hub"
                             aria-label="Back to Study Hub"
                         >
@@ -199,8 +199,8 @@ const StudyChat = () => {
                             </svg>
                         </button>
 
-                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#6B82F6] to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20 ring-1 ring-white/40">
-                            <svg className="w-4.5 h-4.5 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#6B82F6] to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20 ring-1 ring-white/40">
+                            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3zM19 14l1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14z" />
                             </svg>
                         </div>
@@ -247,7 +247,7 @@ const StudyChat = () => {
 
             {/* Chat area */}
             <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden w-full">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 min-w-0">
+                <div className="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-8 min-w-0">
 
                     {/* History loading */}
                     {historyLoading && (
@@ -290,29 +290,29 @@ const StudyChat = () => {
 
                     {/* Empty state */}
                     {!historyLoading && !historyError && messages.length === 0 && (
-                        <div className="flex flex-col items-center justify-center text-center py-4 sm:py-12">
-                            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100/70 border border-indigo-200/60 shadow-sm flex items-center justify-center mb-4 sm:mb-5 text-[#6B82F6]">
-                                <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <div className="flex flex-col items-center justify-center text-center py-2 sm:py-12">
+                            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100/70 border border-indigo-200/60 shadow-sm flex items-center justify-center mb-3 sm:mb-5 text-[#6B82F6]">
+                                <svg className="w-6 h-6 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3zM19 14l1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14z" />
                                 </svg>
                             </div>
 
-                            <h2 className="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
+                            <h2 className="text-lg sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
                                 What would you like to learn?
                             </h2>
 
-                            <p className="text-xs sm:text-[15px] text-gray-500 mt-1.5 sm:mt-2 max-w-md font-medium leading-relaxed px-2">
+                            <p className="text-xs sm:text-[15px] text-gray-500 mt-1 sm:mt-2 max-w-md font-medium leading-relaxed px-2">
                                 Ask Cognify AI to explain a concept, clarify a topic, or help you revise your study material.
                             </p>
 
                             {/* Suggested questions */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 mt-6 sm:mt-8 w-full max-w-2xl">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 mt-4 sm:mt-8 w-full max-w-2xl">
                                 {SUGGESTED_PROMPTS.map((item) => (
                                     <button
                                         key={item.title}
                                         type="button"
                                         onClick={() => handleSelectPrompt(item.prompt)}
-                                        className="group min-w-0 text-left p-3.5 sm:p-4 bg-white/75 backdrop-blur-xl border border-gray-200/75 hover:bg-white hover:border-[#6B82F6]/35 rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(107,130,246,0.12)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer flex items-center gap-3 sm:gap-3.5"
+                                        className="group min-w-0 text-left p-3 sm:p-4 bg-white/75 backdrop-blur-xl border border-gray-200/75 hover:bg-white hover:border-[#6B82F6]/35 rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(107,130,246,0.12)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer flex items-center gap-3 sm:gap-3.5"
                                     >
                                         <div className="w-10 h-10 rounded-xl bg-indigo-50/90 border border-indigo-100 text-[#6B82F6] group-hover:bg-gradient-to-br group-hover:from-[#6B82F6] group-hover:to-indigo-600 group-hover:text-white group-hover:border-transparent flex items-center justify-center shrink-0 transition-all duration-200">
                                             {item.icon}

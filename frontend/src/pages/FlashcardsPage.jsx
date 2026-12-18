@@ -184,13 +184,13 @@ const FlashcardsPage = () => {
     // MAIN FLASHCARD STUDY VIEW
     // =====================================
     return (
-        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-8 md:pt-16 pb-20">
+        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-3 sm:pt-6 md:pt-16 pb-8 md:pb-20">
             <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col items-center">
 
                 {/* Back Button */}
                 <button
                     onClick={() => navigate(-1)}
-                    className="inline-flex items-center gap-2 text-[14px] font-semibold text-gray-500 hover:text-[#6B82F6] transition-colors mb-6 cursor-pointer self-start group"
+                    className="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold text-gray-500 hover:text-[#6B82F6] transition-colors mb-3 sm:mb-6 cursor-pointer self-start group"
                 >
                     <svg className="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -199,17 +199,17 @@ const FlashcardsPage = () => {
                 </button>
 
                 {/* Header Section */}
-                <div className="text-center w-full max-w-2xl mb-6">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/60 text-amber-700 text-[12px] font-bold uppercase tracking-wider mb-3">
+                <div className="text-center w-full max-w-2xl mb-4 sm:mb-6">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/60 text-amber-700 text-[11px] sm:text-[12px] font-bold uppercase tracking-wider mb-2 sm:mb-3">
                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg> Flashcard Study Deck
                     </div>
-                    <h1 className="text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight line-clamp-1 pb-1">
+                    <h1 className="text-xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight line-clamp-1 pb-1">
                         {flashcards.fileName || "Study Deck"}
                     </h1>
                 </div>
 
                 {/* Progress Bar & Counter */}
-                <div className="w-full max-w-2xl mb-6">
+                <div className="w-full max-w-2xl mb-4 sm:mb-6">
                     <div className="flex justify-between items-center mb-2 px-1 text-xs sm:text-sm font-semibold text-gray-500">
                         <span>Progress</span>
                         <span className="text-amber-600 font-bold">
@@ -232,10 +232,10 @@ const FlashcardsPage = () => {
                         onClick={() => setIsFlipped(!isFlipped)}
                     >
                         {/* 3D Flipping Card Container */}
-                        <div className={`w-full min-h-[340px] sm:min-h-[380px] transition-transform duration-500 transform-style-3d relative ${isFlipped ? 'rotate-y-180' : ''}`}>
+                        <div className={`w-full min-h-[260px] sm:min-h-[380px] transition-transform duration-500 transform-style-3d relative ${isFlipped ? 'rotate-y-180' : ''}`}>
 
                             {/* FRONT SIDE: QUESTION */}
-                            <div className="absolute inset-0 w-full h-full backface-hidden bg-white/75 backdrop-blur-xl border border-gray-200/70 p-5 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between overflow-hidden">
+                            <div className="absolute inset-0 w-full h-full backface-hidden bg-white/75 backdrop-blur-xl border border-gray-200/70 p-4 sm:p-10 rounded-3xl sm:rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between overflow-hidden">
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-amber-100/50 to-indigo-100/30 rounded-bl-[100px] -z-10 opacity-70"></div>
 
                                 {/* Question Header */}
@@ -275,7 +275,7 @@ const FlashcardsPage = () => {
                             </div>
 
                             {/* BACK SIDE: ANSWER */}
-                            <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-white/85 backdrop-blur-xl border border-amber-200/70 p-5 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between overflow-hidden">
+                            <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-white/85 backdrop-blur-xl border border-amber-200/70 p-4 sm:p-10 rounded-3xl sm:rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between overflow-hidden">
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-indigo-100/60 to-purple-100/30 rounded-bl-[100px] -z-10 opacity-70"></div>
 
                                 {/* Answer Header */}
@@ -314,7 +314,7 @@ const FlashcardsPage = () => {
                     </div>
 
                     {/* Bottom Controls Row: Previous & Next */}
-                    <div className="flex items-center justify-between w-full mt-6 gap-3 sm:gap-4">
+                    <div className="flex items-center justify-between w-full mt-4 sm:mt-6 gap-3 sm:gap-4">
                         <button
                             disabled={currentCard === 0}
                             onClick={() => {

@@ -1,8 +1,31 @@
 @import "tailwindcss";
 
 .markdown-content {
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   word-break: break-word;
+  min-width: 0;
+}
+
+.markdown-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin-bottom: 1.25rem;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.markdown-content th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #374151;
 }
 
 .markdown-content h1 {

@@ -69,41 +69,41 @@ const Profile = () => {
     };
 
     return (
-        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-10 md:pt-16 pb-24">
-            <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col gap-6 md:gap-8">
+        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-4 sm:pt-6 md:pt-16 pb-8 md:pb-24">
+            <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col gap-4 sm:gap-6 md:gap-8">
 
                 {/* Header Section */}
                 <div>
-                    <h1 className="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
+                    <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
                         Profile
                     </h1>
 
-                    <p className="text-[14px] sm:text-[16px] text-gray-500 mt-2 font-medium">
+                    <p className="text-[13px] sm:text-[16px] text-gray-500 mt-1.5 sm:mt-2 font-medium">
                         View your account information and manage your session.
                     </p>
                 </div>
 
                 {/* Profile Card */}
-                <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-3xl p-6 sm:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-8">
+                <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-2xl sm:rounded-3xl p-4 sm:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-5 sm:gap-8">
 
                     {/* User Summary Header */}
-                    <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left border-b border-gray-100 pb-8">
+                    <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3.5 sm:gap-5 text-center sm:text-left border-b border-gray-100 pb-5 sm:pb-8">
 
-                        <div className="w-16 h-16 rounded-full bg-indigo-50 text-[#6B82F6] flex items-center justify-center text-2xl font-bold shrink-0 border border-indigo-100">
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-indigo-50 text-[#6B82F6] flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 border border-indigo-100">
                             {userInitial}
                         </div>
 
-                        <div className="flex-1 min-w-0">
+                        <div className="flex-1 min-w-0 max-w-full">
 
-                            <h2 className="text-2xl font-bold text-gray-800 truncate">
+                            <h2 className="text-xl sm:text-2xl font-bold text-gray-800 truncate">
                                 {user?.fullname || 'User'}
                             </h2>
 
-                            <p className="text-gray-500 text-sm mt-0.5 break-all">
+                            <p className="text-gray-500 text-xs sm:text-sm mt-0.5 break-all">
                                 {user?.email || 'No email provided'}
                             </p>
 
-                            <span className="inline-block mt-3 px-3 py-1 bg-indigo-50 text-[#6B82F6] text-xs font-semibold rounded-full uppercase tracking-wider">
+                            <span className="inline-block mt-2.5 sm:mt-3 px-3 py-1 bg-indigo-50 text-[#6B82F6] text-[11px] sm:text-xs font-semibold rounded-full uppercase tracking-wider">
                                 Active Account
                             </span>
 
@@ -113,14 +113,14 @@ const Profile = () => {
                     {/* Account Details */}
                     <div>
 
-                        <h3 className="text-base font-bold text-gray-800 mb-4">
+                        <h3 className="text-sm sm:text-base font-bold text-gray-800 mb-3 sm:mb-4">
                             Account Information
                         </h3>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
 
                             {/* Full Name */}
-                            <div className="p-4 rounded-2xl bg-gray-50/80 border border-gray-100">
+                            <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50/80 border border-gray-100">
 
                                 <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider">
                                     Full Name
@@ -137,7 +137,7 @@ const Profile = () => {
                             </div>
 
                             {/* Email */}
-                            <div className="p-4 rounded-2xl bg-gray-50/80 border border-gray-100">
+                            <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50/80 border border-gray-100">
 
                                 <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider">
                                     Email Address

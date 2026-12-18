@@ -115,13 +115,13 @@ const StudyOptions = () => {
 
 
     return (
-        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-10 md:pt-20 pb-20">
+        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-4 sm:pt-6 md:pt-20 pb-8 md:pb-20">
             <div className="max-w-6xl mx-auto w-full min-w-0 px-4 sm:px-6 flex-1 flex flex-col">
 
                 {/* Back Button */}
                 <button
                     onClick={() => navigate('/mynotes')}
-                    className="inline-flex items-center gap-2 text-[14px] font-semibold text-gray-500 hover:text-[#6B82F6] transition-colors mb-6 cursor-pointer self-start group"
+                    className="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold text-gray-500 hover:text-[#6B82F6] transition-colors mb-3 sm:mb-6 cursor-pointer self-start group"
                 >
                     <svg className="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -139,43 +139,43 @@ const StudyOptions = () => {
                 ) : (
                     <div className="flex-1 flex flex-col min-w-0">
                         {/* Header Section */}
-                        <div className="mb-10 text-left min-w-0">
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50/80 border border-indigo-100 text-[#6B82F6] text-[12px] font-bold uppercase tracking-wider mb-3">
+                        <div className="mb-5 sm:mb-10 text-left min-w-0">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50/80 border border-indigo-100 text-[#6B82F6] text-[11px] sm:text-[12px] font-bold uppercase tracking-wider mb-2 sm:mb-3">
                                 <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
                                     <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
                                 </svg>
                                 Document Study Hub
                             </div>
-                            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1 break-words">
+                            <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1 break-words [overflow-wrap:anywhere]">
                                 {note?.fileName || "Study Options"}
                             </h1>
-                            <p className="text-[15px] sm:text-[17px] text-gray-500 mt-2 font-medium">
+                            <p className="text-[13px] sm:text-[17px] text-gray-500 mt-1 sm:mt-2 font-medium">
                                 Choose how you want to study this document.
                             </p>
                         </div>
 
                         {/* Cards Grid */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6 mt-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-6 mt-1 sm:mt-2">
 
                             {/* Card 1: View Summary */}
                             <div
                                 onClick={handleViewSummary}
-                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-[#6B82F6]/35 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(107,130,246,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer"
+                                className="group relative flex flex-col justify-between p-4 sm:p-7 rounded-2xl sm:rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-[#6B82F6]/35 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(107,130,246,0.12)] transition-all duration-300 transform hover:-translate-y-1 sm:hover:-translate-y-2 cursor-pointer"
                             >
                                 <div>
-                                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 text-blue-600 flex items-center justify-center mb-6 shadow-sm border border-blue-100/60 group-hover:scale-110 transition-transform duration-300">
-                                        <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 text-blue-600 flex items-center justify-center mb-3.5 sm:mb-6 shadow-sm border border-blue-100/60 group-hover:scale-110 transition-transform duration-300">
+                                        <svg className="w-5.5 h-5.5 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                         </svg>
                                     </div>
-                                    <h2 className="text-xl font-bold text-gray-800 group-hover:text-[#6B82F6] transition-colors mb-3">
+                                    <h2 className="text-lg sm:text-xl font-bold text-gray-800 group-hover:text-[#6B82F6] transition-colors mb-1.5 sm:mb-3">
                                         View Summary
                                     </h2>
-                                    <p className="text-[14px] text-gray-500 leading-relaxed font-normal">
+                                    <p className="text-[13px] sm:text-[14px] text-gray-500 leading-relaxed font-normal">
                                         Read your concise AI-generated summary, key takeaways, and structured study notes.
                                     </p>
                                 </div>
-                                <div className="mt-8 pt-4 border-t border-gray-100 flex items-center justify-between text-[#6B82F6] font-semibold text-[14px]">
+                                <div className="mt-4 sm:mt-8 pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between text-[#6B82F6] font-semibold text-[13px] sm:text-[14px]">
                                     <span>Read Notes</span>
                                     <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -186,7 +186,7 @@ const StudyOptions = () => {
                             {/* Card 2: Flashcards */}
                             <div
                                 onClick={handleFlashcards}
-                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-amber-400/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(245,158,11,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer overflow-hidden"
+                                className="group relative flex flex-col justify-between p-4 sm:p-7 rounded-2xl sm:rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-amber-400/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(245,158,11,0.12)] transition-all duration-300 transform hover:-translate-y-1 sm:hover:-translate-y-2 cursor-pointer overflow-hidden"
                             >
                                 {generatingFlashcards && (
                                     <div className="absolute inset-0 bg-white/95 backdrop-blur-md z-10 flex flex-col items-center justify-center p-6 text-center transition-all duration-300 animate-fadeIn">
@@ -201,19 +201,19 @@ const StudyOptions = () => {
                                     </div>
                                 )}
                                 <div>
-                                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 text-amber-600 flex items-center justify-center mb-6 shadow-sm border border-amber-100/60 group-hover:scale-110 transition-transform duration-300">
-                                        <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 text-amber-600 flex items-center justify-center mb-3.5 sm:mb-6 shadow-sm border border-amber-100/60 group-hover:scale-110 transition-transform duration-300">
+                                        <svg className="w-5.5 h-5.5 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                                         </svg>
                                     </div>
-                                    <h2 className="text-xl font-bold text-gray-800 group-hover:text-amber-600 transition-colors mb-3">
+                                    <h2 className="text-lg sm:text-xl font-bold text-gray-800 group-hover:text-amber-600 transition-colors mb-1.5 sm:mb-3">
                                         Flashcards
                                     </h2>
-                                    <p className="text-[14px] text-gray-500 leading-relaxed font-normal">
+                                    <p className="text-[13px] sm:text-[14px] text-gray-500 leading-relaxed font-normal">
                                         Master concepts and boost memory recall with interactive AI-generated flashcard decks.
                                     </p>
                                 </div>
-                                <div className="mt-8 pt-4 border-t border-gray-100 flex items-center justify-between text-amber-600 font-semibold text-[14px]">
+                                <div className="mt-4 sm:mt-8 pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between text-amber-600 font-semibold text-[13px] sm:text-[14px]">
                                     <span>Practice Cards</span>
                                     <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -224,7 +224,7 @@ const StudyOptions = () => {
                             {/* Card 3: Quiz */}
                             <div
                                 onClick={handleQuiz}
-                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-purple-400/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(168,85,247,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer overflow-hidden"
+                                className="group relative flex flex-col justify-between p-4 sm:p-7 rounded-2xl sm:rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-purple-400/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(168,85,247,0.12)] transition-all duration-300 transform hover:-translate-y-1 sm:hover:-translate-y-2 cursor-pointer overflow-hidden"
                             >
                                 {generatingQuiz && (
                                     <div className="absolute inset-0 bg-white/95 backdrop-blur-md z-10 flex flex-col items-center justify-center p-6 text-center">
@@ -239,19 +239,19 @@ const StudyOptions = () => {
                                     </div>
                                 )}
                                 <div>
-                                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-50 to-fuchsia-50 text-purple-600 flex items-center justify-center mb-6 shadow-sm border border-purple-100/60 group-hover:scale-110 transition-transform duration-300">
-                                        <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-50 to-fuchsia-50 text-purple-600 flex items-center justify-center mb-3.5 sm:mb-6 shadow-sm border border-purple-100/60 group-hover:scale-110 transition-transform duration-300">
+                                        <svg className="w-5.5 h-5.5 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                                         </svg>
                                     </div>
-                                    <h2 className="text-xl font-bold text-gray-800 group-hover:text-purple-600 transition-colors mb-3">
+                                    <h2 className="text-lg sm:text-xl font-bold text-gray-800 group-hover:text-purple-600 transition-colors mb-1.5 sm:mb-3">
                                         Quiz
                                     </h2>
-                                    <p className="text-[14px] text-gray-500 leading-relaxed font-normal">
+                                    <p className="text-[13px] sm:text-[14px] text-gray-500 leading-relaxed font-normal">
                                         Test your knowledge with multiple-choice quizzes generated from your document content.
                                     </p>
                                 </div>
-                                <div className="mt-8 pt-4 border-t border-gray-100 flex items-center justify-between text-purple-600 font-semibold text-[14px]">
+                                <div className="mt-4 sm:mt-8 pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between text-purple-600 font-semibold text-[13px] sm:text-[14px]">
                                     <span>Take Quiz</span>
                                     <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -262,25 +262,25 @@ const StudyOptions = () => {
                             {/* Card 4: Ask AI */}
                             <div
                                 onClick={handleAskAI}
-                                className="group relative flex flex-col justify-between p-7 rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-emerald-400/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(16,185,129,0.12)] transition-all duration-300 transform hover:-translate-y-2 cursor-pointer"
+                                className="group relative flex flex-col justify-between p-4 sm:p-7 rounded-2xl sm:rounded-[2rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-emerald-400/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(16,185,129,0.12)] transition-all duration-300 transform hover:-translate-y-1 sm:hover:-translate-y-2 cursor-pointer"
                             >
                                 <div>
-                                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-600 flex items-center justify-center mb-6 shadow-sm border border-emerald-100/60 group-hover:scale-110 transition-transform duration-300">
-                                        <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-600 flex items-center justify-center mb-3.5 sm:mb-6 shadow-sm border border-emerald-100/60 group-hover:scale-110 transition-transform duration-300">
+                                        <svg className="w-5.5 h-5.5 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3zM19 14l1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14z" />
                                         </svg>
                                     </div>
 
-                                    <h2 className="text-xl font-bold text-gray-800 group-hover:text-emerald-600 transition-colors mb-3">
+                                    <h2 className="text-lg sm:text-xl font-bold text-gray-800 group-hover:text-emerald-600 transition-colors mb-1.5 sm:mb-3">
                                         Ask AI
                                     </h2>
 
-                                    <p className="text-[14px] text-gray-500 leading-relaxed font-normal">
+                                    <p className="text-[13px] sm:text-[14px] text-gray-500 leading-relaxed font-normal">
                                         Chat with Cognify AI, ask questions, and understand concepts from your study material.
                                     </p>
                                 </div>
 
-                                <div className="mt-8 pt-4 border-t border-gray-100 flex items-center justify-between text-emerald-600 font-semibold text-[14px]">
+                                <div className="mt-4 sm:mt-8 pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between text-emerald-600 font-semibold text-[13px] sm:text-[14px]">
                                     <span>Start Conversation</span>
                                     <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />

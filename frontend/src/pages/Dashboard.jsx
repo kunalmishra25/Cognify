@@ -37,14 +37,14 @@ const Dashboard = () => {
 
 
     return (
-        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-10 md:pt-16 pb-24">
-            <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col gap-6 md:gap-8">
+        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-4 sm:pt-6 md:pt-16 pb-8 md:pb-24">
+            <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col gap-4 sm:gap-6 md:gap-8">
 
                 {/* Header */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
                     <div>
-                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">Dashboard</h1>
-                        <p className="text-[14px] sm:text-[16px] text-gray-500 mt-1 font-medium">Welcome back! Here's an overview of your study progress.</p>
+                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-0.5">Dashboard</h1>
+                        <p className="text-[13px] sm:text-[16px] text-gray-500 mt-0.5 sm:mt-1 font-medium">Welcome back! Here's an overview of your study progress.</p>
                     </div>
                 </div>
 
@@ -77,43 +77,43 @@ const Dashboard = () => {
                 </div>
 
                 {/* Main Content */}
-                <div className="flex flex-col gap-6 md:gap-8">
+                <div className="flex flex-col gap-4 sm:gap-6 md:gap-8">
 
                     {/* Quick Actions */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6">
-                        <Link to="/upload" className="group p-5 rounded-[1.5rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(107,130,246,0.12)] hover:bg-white/80 transition-all duration-300 hover:-translate-y-1 flex items-center gap-4">
-                            <div className="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-md shadow-blue-500/30 group-hover:scale-110 transition-all duration-300">
-                                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                    <div className="grid grid-cols-3 gap-2.5 sm:gap-4 lg:gap-6">
+                        <Link to="/upload" className="group p-3 sm:p-5 rounded-2xl sm:rounded-[1.5rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(107,130,246,0.12)] hover:bg-white/80 transition-all duration-300 hover:-translate-y-0.5 flex flex-col sm:flex-row items-center text-center sm:text-left gap-2 sm:gap-4 min-w-0">
+                            <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-md shadow-blue-500/30 group-hover:scale-105 transition-all duration-300">
+                                <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
                             </div>
-                            <div className="flex-1">
-                                <h3 className="text-[15px] font-bold text-gray-900 group-hover:text-[#6B82F6] transition-colors leading-tight">Upload<br />Material</h3>
-                            </div>
-                        </Link>
-                        <Link to="/mynotes" className="group p-5 rounded-[1.5rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(168,85,247,0.12)] hover:bg-white/80 transition-all duration-300 hover:-translate-y-1 flex items-center gap-4">
-                            <div className="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white shadow-md shadow-purple-500/30 group-hover:scale-110 transition-all duration-300">
-                                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-                            </div>
-                            <div className="flex-1">
-                                <h3 className="text-[15px] font-bold text-gray-900 group-hover:text-purple-600 transition-colors leading-tight">My<br />Notes</h3>
+                            <div className="flex-1 min-w-0">
+                                <h3 className="text-[12px] sm:text-[15px] font-bold text-gray-900 group-hover:text-[#6B82F6] transition-colors leading-tight">Upload<br />Material</h3>
                             </div>
                         </Link>
-                        <Link to="/flashcards" className="group p-5 rounded-[1.5rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(236,72,153,0.12)] hover:bg-white/80 transition-all duration-300 hover:-translate-y-1 flex items-center gap-4">
-                            <div className="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center bg-gradient-to-br from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/30 group-hover:scale-110 transition-all duration-300">
-                                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                        <Link to="/mynotes" className="group p-3 sm:p-5 rounded-2xl sm:rounded-[1.5rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(168,85,247,0.12)] hover:bg-white/80 transition-all duration-300 hover:-translate-y-0.5 flex flex-col sm:flex-row items-center text-center sm:text-left gap-2 sm:gap-4 min-w-0">
+                            <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white shadow-md shadow-purple-500/30 group-hover:scale-105 transition-all duration-300">
+                                <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                             </div>
-                            <div className="flex-1">
-                                <h3 className="text-[15px] font-bold text-gray-900 group-hover:text-pink-600 transition-colors leading-tight">Flashcard<br />Decks</h3>
+                            <div className="flex-1 min-w-0">
+                                <h3 className="text-[12px] sm:text-[15px] font-bold text-gray-900 group-hover:text-purple-600 transition-colors leading-tight">My<br />Notes</h3>
+                            </div>
+                        </Link>
+                        <Link to="/flashcards" className="group p-3 sm:p-5 rounded-2xl sm:rounded-[1.5rem] bg-white/75 backdrop-blur-xl border border-gray-200/70 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(236,72,153,0.12)] hover:bg-white/80 transition-all duration-300 hover:-translate-y-0.5 flex flex-col sm:flex-row items-center text-center sm:text-left gap-2 sm:gap-4 min-w-0">
+                            <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center bg-gradient-to-br from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/30 group-hover:scale-105 transition-all duration-300">
+                                <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                            </div>
+                            <div className="flex-1 min-w-0">
+                                <h3 className="text-[12px] sm:text-[15px] font-bold text-gray-900 group-hover:text-pink-600 transition-colors leading-tight">Flashcard<br />Decks</h3>
                             </div>
                         </Link>
                     </div>
 
                     {/* Recent Uploads */}
-                    <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col">
-                        <div className="flex items-center justify-between mb-5 sm:mb-6">
-                            <h3 className="text-lg sm:text-xl font-bold text-gray-800">Recent Uploads</h3>
+                    <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-2xl sm:rounded-[2rem] p-3.5 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col">
+                        <div className="flex items-center justify-between mb-3 sm:mb-5">
+                            <h3 className="text-base sm:text-xl font-bold text-gray-800">Recent Uploads</h3>
                             <Link to="/mynotes" className="text-xs sm:text-sm font-semibold text-indigo-600 hover:text-indigo-500 transition-colors">View All</Link>
                         </div>
-                        <div className="flex flex-col gap-3">
+                        <div className="flex flex-col gap-1.5 sm:gap-3">
                             {!loading && stats.recentuploads.length === 0 ? (
                                 <div className="text-center py-6 px-4 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200">
                                     <p className="text-sm text-gray-500 font-medium">No documents uploaded yet.</p>
@@ -126,7 +126,7 @@ const Dashboard = () => {
                                     <div
                                         key={file._id}
                                         onClick={() => navigate(`/study-options/${file._id}`, { state: { note: file } })}
-                                        className="group flex items-center justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl hover:bg-white transition-all border border-transparent hover:border-gray-200/70 cursor-pointer"
+                                        className="group flex items-center justify-between p-2.5 sm:p-4 rounded-xl sm:rounded-2xl hover:bg-white transition-all border border-transparent hover:border-gray-200/70 cursor-pointer"
                                     >
                                         <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
 
@@ -166,12 +166,12 @@ const Dashboard = () => {
                     </div>
 
                     {/* Recent Quizzes */}
-                    <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col">
-                        <div className="flex items-center justify-between mb-5 sm:mb-6">
-                            <h3 className="text-lg sm:text-xl font-bold text-gray-800">Recent Quizzes</h3>
+                    <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 rounded-2xl sm:rounded-[2rem] p-3.5 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col">
+                        <div className="flex items-center justify-between mb-3 sm:mb-5">
+                            <h3 className="text-base sm:text-xl font-bold text-gray-800">Recent Quizzes</h3>
                             <Link to="/quiz-results" className="text-xs sm:text-sm font-semibold text-purple-600 hover:text-purple-500 transition-colors">View Results</Link>
                         </div>
-                        <div className="flex flex-col gap-3">
+                        <div className="flex flex-col gap-1.5 sm:gap-3">
                             {!loading && stats.recentQuizzes.length === 0 ? (
                                 <div className="text-center py-6 px-4 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200">
                                     <p className="text-sm text-gray-500 font-medium">No quizzes generated yet.</p>
@@ -184,7 +184,7 @@ const Dashboard = () => {
                                     <div
                                         key={quiz._id}
                                         onClick={() => navigate(`/quiz/${quiz._id}`)}
-                                        className="group flex items-center justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl hover:bg-white transition-all border border-transparent hover:border-gray-200/70 cursor-pointer"
+                                        className="group flex items-center justify-between p-2.5 sm:p-4 rounded-xl sm:rounded-2xl hover:bg-white transition-all border border-transparent hover:border-gray-200/70 cursor-pointer"
                                     >
                                         <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                                             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center shrink-0">

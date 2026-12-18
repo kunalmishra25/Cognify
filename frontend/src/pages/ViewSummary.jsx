@@ -52,13 +52,13 @@ const ViewSummary = () => {
     }, [id])
 
     return (
-        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-10 md:pt-20 pb-20">
-            <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col">
+        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-4 sm:pt-6 md:pt-20 pb-8 md:pb-20">
+            <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col min-w-0">
 
                 {/* Navigation Breadcrumb / Back Link */}
                 <button
                     onClick={() => navigate('/mynotes')}
-                    className="inline-flex items-center gap-2 text-[14px] font-semibold text-gray-500 hover:text-[#6B82F6] transition-colors mb-6 cursor-pointer self-start"
+                    className="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold text-gray-500 hover:text-[#6B82F6] transition-colors mb-4 sm:mb-6 cursor-pointer self-start"
                 >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -90,18 +90,18 @@ const ViewSummary = () => {
                     <div className="flex-1 flex flex-col w-full">
 
                         {/* Document Header Panel */}
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 min-w-0">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6 min-w-0">
                             <div className="flex items-start gap-3 sm:gap-4 min-w-0 flex-1">
-                                <div className="w-12 h-12 rounded-xl bg-red-50 text-red-500 flex items-center justify-center shrink-0 border border-red-100/50 shadow-sm">
-                                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-red-50 text-red-500 flex items-center justify-center shrink-0 border border-red-100/50 shadow-sm">
+                                    <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 20 20">
                                         <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
                                     </svg>
                                 </div>
                                 <div className="flex flex-col min-w-0">
-                                    <h1 className="text-xl sm:text-2xl font-extrabold text-gray-800 leading-snug break-words">
+                                    <h1 className="text-lg sm:text-2xl font-extrabold text-gray-800 leading-snug break-words [overflow-wrap:anywhere]">
                                         {summary.fileName}
                                     </h1>
-                                    <span className="text-[12px] text-gray-400 font-semibold uppercase tracking-wider mt-1">
+                                    <span className="text-[11px] sm:text-[12px] text-gray-400 font-semibold uppercase tracking-wider mt-0.5 sm:mt-1">
                                         AI Study Guide
                                     </span>
                                 </div>
@@ -134,7 +134,7 @@ const ViewSummary = () => {
                         </div>
 
                         {/* Summary Notes Card */}
-                        <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 p-6 sm:p-10 md:p-12 rounded-[2rem] sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-left relative overflow-hidden">
+                        <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 p-4 sm:p-10 md:p-12 rounded-2xl sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-left relative overflow-hidden">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-bl-[100px] -z-10 opacity-50"></div>
 
                             {/* Structured text container */}

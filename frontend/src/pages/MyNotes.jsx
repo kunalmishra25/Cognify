@@ -60,26 +60,26 @@ const MyNotes = () => {
     );
 
     return (
-        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-10 md:pt-20 pb-20">
+        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-4 sm:pt-6 md:pt-20 pb-8 md:pb-20">
 
             <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col">
 
                 {/* Header Section */}
-                <div className="mb-8 md:mb-12 text-left">
+                <div className="mb-5 sm:mb-8 md:mb-12 text-left">
 
-                    <h1 className="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
+                    <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
                         My Notes
                     </h1>
 
-                    <p className="text-[14px] sm:text-[16px] text-gray-500 mt-2 font-medium">
+                    <p className="text-[13px] sm:text-[16px] text-gray-500 mt-1.5 sm:mt-2 font-medium">
                         Access and review all your AI-generated summaries and study guides.
                     </p>
 
                     {/* Search Bar */}
-                    <div className="relative mt-6 max-w-xl">
+                    <div className="relative mt-4 sm:mt-6 max-w-xl">
 
                         <svg
-                            className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+                            className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 sm:w-5 sm:h-5 text-gray-400"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -97,7 +97,7 @@ const MyNotes = () => {
                             placeholder="Search your notes..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white/75 backdrop-blur-xl border border-gray-200/70 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#6B82F6]/30 focus:border-[#6B82F6]/40 text-sm text-gray-700 placeholder-gray-400"
+                            className="w-full pl-10 sm:pl-12 pr-4 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-white/75 backdrop-blur-xl border border-gray-200/70 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#6B82F6]/30 focus:border-[#6B82F6]/40 text-sm text-gray-700 placeholder-gray-400"
                         />
 
                     </div>
@@ -135,12 +135,12 @@ const MyNotes = () => {
                     ) : notes.length === 0 ? (
 
                         /* No Notes */
-                        <div className="text-center bg-white/75 backdrop-blur-xl p-8 sm:p-14 rounded-[2rem] sm:rounded-[2.5rem] border border-gray-200/70 w-full max-w-lg mx-auto shadow-[0_8px_30px_rgb(0,0,0,0.04)] mt-10">
+                        <div className="text-center bg-white/75 backdrop-blur-xl p-6 sm:p-14 rounded-3xl sm:rounded-[2.5rem] border border-gray-200/70 w-full max-w-lg mx-auto shadow-[0_8px_30px_rgb(0,0,0,0.04)] mt-4 sm:mt-10">
 
-                            <div className="w-20 h-20 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-full shadow-inner flex items-center justify-center mx-auto mb-6 border border-white">
+                            <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-full shadow-inner flex items-center justify-center mx-auto mb-4 sm:mb-6 border border-white">
 
                                 <svg
-                                    className="w-10 h-10 text-indigo-400"
+                                    className="w-8 h-8 sm:w-10 sm:h-10 text-indigo-400"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -155,17 +155,17 @@ const MyNotes = () => {
 
                             </div>
 
-                            <h3 className="text-xl sm:text-2xl font-bold text-gray-800 mb-3 tracking-tight">
+                            <h3 className="text-lg sm:text-2xl font-bold text-gray-800 mb-2 sm:mb-3 tracking-tight">
                                 No Saved Notes
                             </h3>
 
-                            <p className="text-gray-500 mb-8 text-[14px] sm:text-[16px] leading-relaxed px-4">
+                            <p className="text-gray-500 mb-6 sm:mb-8 text-[13px] sm:text-[16px] leading-relaxed px-2 sm:px-4">
                                 You haven't uploaded any documents yet. Let's upload a PDF to generate your first study guide.
                             </p>
 
                             <button
                                 onClick={() => navigate('/upload')}
-                                className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-8 py-3.5 rounded-2xl font-semibold transition-all duration-300 shadow-[0_8px_20px_rgba(99,102,241,0.3)] hover:shadow-[0_8px_25px_rgba(99,102,241,0.45)] hover:-translate-y-1 active:translate-y-0 active:scale-[0.98] text-[15px]"
+                                className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-7 sm:px-8 py-3 sm:py-3.5 rounded-2xl font-semibold transition-all duration-300 shadow-[0_8px_20px_rgba(99,102,241,0.3)] hover:shadow-[0_8px_25px_rgba(99,102,241,0.45)] active:scale-[0.98] text-[14px] sm:text-[15px] cursor-pointer"
                             >
                                 Upload Document
                             </button>
@@ -190,19 +190,19 @@ const MyNotes = () => {
                     ) : (
 
                         /* Notes Grid */
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
 
                             {filteredNotes.map((note) => (
 
                                 <div
                                     key={note._id}
-                                    className="group flex flex-col justify-between p-6 rounded-2xl bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-[#6B82F6]/30 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_40px_rgba(107,130,246,0.07)] transition-all duration-300 relative"
+                                    className="group flex flex-col justify-between min-w-0 p-4 sm:p-6 rounded-2xl bg-white/75 backdrop-blur-xl border border-gray-200/70 hover:bg-white hover:border-[#6B82F6]/30 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_40px_rgba(107,130,246,0.07)] transition-all duration-300 relative"
                                 >
 
-                                    <div>
+                                    <div className="min-w-0">
 
                                         {/* Card Header Info */}
-                                        <div className="flex items-center justify-between mb-4">
+                                        <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
 
                                             <div className="w-10 h-10 rounded-xl bg-red-50 text-red-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
 
@@ -256,12 +256,12 @@ const MyNotes = () => {
                                         </div>
 
                                         {/* File Name */}
-                                        <h3 className="text-[15px] sm:text-[16px] font-bold text-gray-800 group-hover:text-[#6B82F6] transition-colors line-clamp-2 leading-snug mb-2">
+                                        <h3 className="text-[15px] sm:text-[16px] font-bold text-gray-800 group-hover:text-[#6B82F6] transition-colors line-clamp-2 leading-snug mb-1.5 sm:mb-2 break-words [overflow-wrap:anywhere]">
                                             {note.fileName}
                                         </h3>
 
                                         {/* Brief Preview */}
-                                        <p className="text-[13px] text-gray-500 line-clamp-3 leading-relaxed mb-4">
+                                        <p className="text-[13px] text-gray-500 line-clamp-2 sm:line-clamp-3 leading-relaxed mb-3 sm:mb-4 break-words [overflow-wrap:anywhere]">
                                             {note.summary
                                                 ? note.summary.replace(/[#*`_-]/g, '')
                                                 : "Click to view your AI study notes."
@@ -271,7 +271,7 @@ const MyNotes = () => {
                                     </div>
 
                                     {/* Card Footer */}
-                                    <div className="flex items-center justify-between pt-4 border-t border-gray-100/50 text-[12px] text-gray-400 font-medium">
+                                    <div className="flex items-center justify-between gap-2 pt-3 sm:pt-4 border-t border-gray-100/50 text-[12px] text-gray-400 font-medium">
 
                                         <span className="flex items-center gap-1.5">
 

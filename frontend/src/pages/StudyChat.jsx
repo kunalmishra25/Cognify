@@ -181,7 +181,7 @@ const StudyChat = () => {
     };
 
     return (
-        <div className="h-[calc(100dvh-136px)] md:h-dvh w-full min-w-0 bg-transparent flex flex-col overflow-hidden">
+        <div className="fixed inset-x-0 top-16 bottom-[72px] md:static md:inset-auto md:h-dvh w-full min-w-0 bg-transparent flex flex-col overflow-hidden">
 
             {/* Header */}
             <header className="shrink-0 bg-white/80 backdrop-blur-xl border-b border-gray-200/70 px-3 sm:px-6 py-2.5 sm:py-3.5 z-30 shadow-[0_4px_20px_rgb(0,0,0,0.03)]">

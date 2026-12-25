@@ -62,7 +62,7 @@ const MyNotes = () => {
     return (
         <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-4 sm:pt-6 md:pt-20 pb-8 md:pb-20">
 
-            <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col">
+            <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col animate-fade-up">
 
                 {/* Header Section */}
                 <div className="mb-5 sm:mb-8 md:mb-12 text-left">
@@ -97,8 +97,21 @@ const MyNotes = () => {
                             placeholder="Search your notes..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full pl-10 sm:pl-12 pr-4 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-white/75 backdrop-blur-xl border border-gray-200/70 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#6B82F6]/30 focus:border-[#6B82F6]/40 text-sm text-gray-700 placeholder-gray-400"
+                            className="w-full pl-10 sm:pl-12 pr-10 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-white/75 backdrop-blur-xl border border-gray-200/70 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#6B82F6]/30 focus:border-[#6B82F6]/40 text-sm text-gray-700 placeholder-gray-400"
                         />
+
+                        {search && (
+                            <button
+                                type="button"
+                                onClick={() => setSearch('')}
+                                aria-label="Clear search"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"
+                            >
+                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        )}
 
                     </div>
                 </div>
@@ -336,12 +349,12 @@ const MyNotes = () => {
             {noteToDelete && (
 
                 <div
-                    className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+                    className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in"
                     onClick={() => !isDeleting && setNoteToDelete(null)}
                 >
 
                     <div
-                        className="bg-white/95 backdrop-blur-xl border border-gray-200/75 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl flex flex-col items-center text-center relative overflow-hidden"
+                        className="bg-white/95 backdrop-blur-xl border border-gray-200/75 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl flex flex-col items-center text-center relative overflow-hidden animate-scale-in"
                         onClick={(e) => e.stopPropagation()}
                     >
 

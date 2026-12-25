@@ -112,7 +112,7 @@ const Quiz = () => {
                         Back to Study Hub
                     </button>
 
-                    <div className="w-full max-w-2xl">
+                    <div className="w-full max-w-2xl animate-fade-up">
                         {/* Header */}
                         <div className="text-center mb-5 sm:mb-8">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 border border-purple-200/60 text-purple-700 text-[11px] sm:text-[12px] font-bold uppercase tracking-wider mb-2 sm:mb-3">
@@ -298,7 +298,7 @@ const Quiz = () => {
                                     <button
                                         key={index}
                                         onClick={() => setSelectedAnswer(option)}
-                                        className={`w-full flex items-center gap-3 sm:gap-4 p-3 sm:p-4.5 text-left rounded-2xl border font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer ${isSelected
+                                        className={`w-full flex items-center gap-3 sm:gap-4 p-3 sm:p-4.5 text-left rounded-2xl border font-medium text-sm sm:text-base transition-all duration-150 active:scale-[0.99] cursor-pointer ${isSelected
                                             ? "border-purple-400 bg-purple-50/80 text-purple-900 shadow-[0_2px_12px_rgba(168,85,247,0.15)]"
                                             : "border-gray-200/80 bg-white/60 hover:bg-white/90 hover:border-gray-300 text-gray-700"
                                             }`}

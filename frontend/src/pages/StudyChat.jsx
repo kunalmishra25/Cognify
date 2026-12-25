@@ -545,14 +545,14 @@ const StudyChat = () => {
             {/* Clear conversation confirmation modal */}
             {showClearChatModal && (
                 <div
-                    className="fixed inset-0 z-[200] flex items-center justify-center bg-gray-900/40 backdrop-blur-sm p-4"
+                    className="fixed inset-0 z-[200] flex items-center justify-center bg-gray-900/40 backdrop-blur-sm p-4 animate-fade-in"
                     onClick={() => !isClearingChat && setShowClearChatModal(false)}
                 >
                     <div
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="clear-chat-title"
-                        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-gray-200/75 bg-white/95 p-6 text-center shadow-2xl backdrop-blur-xl sm:p-8"
+                        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-gray-200/75 bg-white/95 p-6 text-center shadow-2xl backdrop-blur-xl sm:p-8 animate-scale-in"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-red-100 bg-red-50 text-red-500 shadow-sm">

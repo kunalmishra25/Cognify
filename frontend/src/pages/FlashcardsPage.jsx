@@ -228,7 +228,7 @@ const FlashcardsPage = () => {
                 {/* Clean 3D Interactive Flashcard */}
                 <div className="w-full max-w-2xl flex flex-col items-center">
                     <div 
-                        className="w-full perspective-1000 my-2 cursor-pointer select-none group"
+                        className="w-full perspective-1000 my-2 cursor-pointer select-none group active:scale-[0.99] transition-transform duration-150"
                         onClick={() => setIsFlipped(!isFlipped)}
                     >
                         {/* 3D Flipping Card Container */}

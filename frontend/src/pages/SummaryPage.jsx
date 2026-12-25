@@ -1,6 +1,7 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 const SummaryPage = () => {
     const location = useLocation();
@@ -35,16 +36,16 @@ const SummaryPage = () => {
     };
 
     return (
-        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-10 md:pt-20 pb-20">
-            <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col">
+        <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-4 sm:pt-6 md:pt-20 pb-8 md:pb-20">
+            <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col min-w-0 animate-fade-up">
 
                 {/* Unified Centered Page Header */}
-                <div className="mb-8 md:mb-12 text-center">
-                    <h1 className="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
+                <div className="mb-5 sm:mb-8 md:mb-12 text-center">
+                    <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600 tracking-tight pb-1">
                         Generated Summary
                     </h1>
 
-                    <p className="text-[14px] sm:text-[16px] text-gray-500 mt-3 md:mt-4 max-w-lg mx-auto font-medium px-4">
+                    <p className="text-[13px] sm:text-[16px] text-gray-500 mt-1.5 sm:mt-3 md:mt-4 max-w-lg mx-auto font-medium px-2 sm:px-4">
                         Review the AI-generated study notes extracted from your uploaded document.
                     </p>
                 </div>
@@ -120,26 +121,6 @@ const SummaryPage = () => {
                             {/* Toolbar Buttons */}
                             <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
 
-                                {/* Add Note */}
-                                <button
-                                    className="p-2.5 bg-white border border-gray-150 hover:bg-gray-50 rounded-xl text-gray-400 hover:text-indigo-500 transition-all cursor-pointer group relative"
-                                    title="Add Note"
-                                >
-                                    <svg
-                                        className="w-4.5 h-4.5"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2.5}
-                                            d="M12 4v16m8-8H4"
-                                        />
-                                    </svg>
-                                </button>
-
                                 {/* Download */}
                                 <button
                                     onClick={handledownload}
@@ -167,13 +148,13 @@ const SummaryPage = () => {
                         </div>
 
                         {/* Summary Notes Card */}
-                        <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 p-6 sm:p-10 md:p-12 rounded-[2rem] sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-left relative overflow-hidden">
+                        <div className="bg-white/75 backdrop-blur-xl border border-gray-200/70 p-4 sm:p-10 md:p-12 rounded-2xl sm:rounded-[2.5rem] w-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-left relative overflow-hidden">
 
                             <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-bl-[100px] -z-10 opacity-50"></div>
 
                             {/* Structured text container */}
                             <div className="markdown-content">
-                                <ReactMarkdown>
+                                <ReactMarkdown remarkPlugins={[remarkGfm]}>
                                     {summary}
                                 </ReactMarkdown>
                             </div>

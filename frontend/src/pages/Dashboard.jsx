@@ -38,7 +38,7 @@ const Dashboard = () => {
 
     return (
         <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-4 sm:pt-6 md:pt-16 pb-8 md:pb-24">
-            <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col gap-4 sm:gap-6 md:gap-8">
+            <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col gap-4 sm:gap-6 md:gap-8 animate-fade-up">
 
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
@@ -114,7 +114,20 @@ const Dashboard = () => {
                             <Link to="/mynotes" className="text-xs sm:text-sm font-semibold text-indigo-600 hover:text-indigo-500 transition-colors">View All</Link>
                         </div>
                         <div className="flex flex-col gap-1.5 sm:gap-3">
-                            {!loading && stats.recentuploads.length === 0 ? (
+                            {loading ? (
+                                [...Array(3)].map((_, idx) => (
+                                    <div key={idx} className="flex items-center justify-between p-2.5 sm:p-4 rounded-xl sm:rounded-2xl animate-pulse">
+                                        <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                                            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gray-100 shrink-0" />
+                                            <div className="flex flex-col gap-1.5 flex-1 min-w-0">
+                                                <div className="h-3.5 w-2/3 rounded bg-gray-200/80" />
+                                                <div className="h-2.5 w-24 rounded bg-gray-100" />
+                                            </div>
+                                        </div>
+                                        <div className="h-3 w-16 rounded bg-gray-100 shrink-0 ml-3" />
+                                    </div>
+                                ))
+                            ) : stats.recentuploads.length === 0 ? (
                                 <div className="text-center py-6 px-4 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200">
                                     <p className="text-sm text-gray-500 font-medium">No documents uploaded yet.</p>
                                     <Link to="/upload" className="inline-block mt-2 text-xs font-semibold text-[#6B82F6] hover:underline">
@@ -172,7 +185,20 @@ const Dashboard = () => {
                             <Link to="/quiz-results" className="text-xs sm:text-sm font-semibold text-purple-600 hover:text-purple-500 transition-colors">View Results</Link>
                         </div>
                         <div className="flex flex-col gap-1.5 sm:gap-3">
-                            {!loading && stats.recentQuizzes.length === 0 ? (
+                            {loading ? (
+                                [...Array(3)].map((_, idx) => (
+                                    <div key={idx} className="flex items-center justify-between p-2.5 sm:p-4 rounded-xl sm:rounded-2xl animate-pulse">
+                                        <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                                            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-purple-50 shrink-0" />
+                                            <div className="flex flex-col gap-1.5 flex-1 min-w-0">
+                                                <div className="h-3.5 w-2/3 rounded bg-gray-200/80" />
+                                                <div className="h-2.5 w-20 rounded bg-gray-100" />
+                                            </div>
+                                        </div>
+                                        <div className="h-6 w-12 rounded-lg bg-purple-50 shrink-0 ml-3" />
+                                    </div>
+                                ))
+                            ) : stats.recentQuizzes.length === 0 ? (
                                 <div className="text-center py-6 px-4 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200">
                                     <p className="text-sm text-gray-500 font-medium">No quizzes generated yet.</p>
                                     <Link to="/mynotes" className="inline-block mt-2 text-xs font-semibold text-purple-600 hover:underline">

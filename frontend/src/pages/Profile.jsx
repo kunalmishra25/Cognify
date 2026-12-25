@@ -157,7 +157,7 @@ const Profile = () => {
                         <div className="min-h-[36px] flex items-center">
                             {status && (
                                 <div
-                                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border ${status.type === 'success'
+                                    className={`animate-fade-up inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border ${status.type === 'success'
                                         ? 'bg-emerald-50 border-emerald-200/80 text-emerald-700'
                                         : 'bg-red-50 border-red-200/80 text-red-600'
                                         }`}
@@ -230,12 +230,12 @@ const Profile = () => {
 
                     {/* Backdrop */}
                     <div
-                        className="absolute inset-0 bg-black/30 backdrop-blur-sm"
+                        className="absolute inset-0 bg-black/30 backdrop-blur-sm animate-fade-in"
                         onClick={() => setShowLogoutModal(false)}
                     />
 
                     {/* Modal Card */}
-                    <div className="relative bg-white rounded-2xl shadow-2xl w-[90%] max-w-sm mx-auto p-7 flex flex-col items-center gap-5 animate-in fade-in zoom-in-95 duration-200">
+                    <div className="relative bg-white rounded-2xl shadow-2xl w-[90%] max-w-sm mx-auto p-7 flex flex-col items-center gap-5 animate-scale-in">
 
                         {/* Icon */}
                         <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center">

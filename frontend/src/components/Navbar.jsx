@@ -146,12 +146,12 @@ const Navbar = () => {
                 <div className="fixed inset-0 z-[60] md:hidden">
                     {/* Backdrop */}
                     <div
-                        className="absolute inset-0 bg-black/20 backdrop-blur-sm transition-opacity"
+                        className="absolute inset-0 bg-black/20 backdrop-blur-sm animate-fade-in"
                         onClick={() => setIsMobileMenuOpen(false)}
                     ></div>
 
                     {/* Menu Content */}
-                    <div className="absolute right-0 top-0 bottom-0 w-[min(270px,85vw)] bg-white shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
+                    <div className="absolute right-0 top-0 bottom-0 w-[min(270px,85vw)] bg-white shadow-2xl flex flex-col animate-slide-in-right">
                         <div className="flex items-center justify-between h-16 px-5 border-b border-gray-100 shrink-0">
                             <Logo className="h-7 w-auto" />
                             <button

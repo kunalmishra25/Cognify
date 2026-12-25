@@ -52,7 +52,7 @@ const AIAssistant = () => {
 
     return (
         <div className="h-full min-h-screen w-full bg-transparent flex flex-col pt-4 sm:pt-6 md:pt-20 pb-8 md:pb-20">
-            <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col">
+            <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 flex-1 flex flex-col animate-fade-up">
 
                 {/* Header Section */}
                 <div className="mb-5 sm:mb-8 md:mb-10 text-left">
